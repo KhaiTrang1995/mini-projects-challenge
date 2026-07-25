@@ -1,41 +1,82 @@
-# 🦴 60 Days - 60 Mini Projects Challenge
+# 🦴 60 Days · 60 Mini Projects Challenge
 
 > *"Turning recovery time into building time."*
 
-Welcome! I fractured my leg and got stuck with a cast for 60 days. Instead of just waiting around, I decided to challenge myself by building and shipping **one mini-project every single day**.
+Gãy chân, bó bột 60 ngày — thay vì chờ, mỗi ngày ship **một mini-project**.
+
+**Landing:** mở [`index.html`](./index.html) (theme light/dark, VI/EN, catalog theo ngày).
 
 ---
 
-##  Progress Tracker
+## Progress Tracker
 
-| Day | Project Name | Tech Stack | Status | Code |
+| Day | Project | Tech | Status | Code |
 | :---: | :--- | :--- | :---: | :---: |
-| 01 | Project Name | Tech used | 🟢 Done | [View](./src/day-01-project-name) |
-| 02 | Project Name | Tech used | 🟢 Done | [View](./src/day-02-project-name) |
-| 03 | ... | ... | 🟡 In Progress | ... |
-| ... | ... | ... | 🔴 Pending | ... |
-| 60 | Final Mini Project | ... | 🔴 Pending | ... |
+| 01 | Runner Kit 3D | 3D / agent kits | 🟢 Done | [Release](https://github.com/KhaiTrang1995/agentic-awesome-kits/tree/main/kits/software/runner-kit-3d) · [Note](./src/day-01-runner-kit-3d) |
+| 02 | Hand Tracking Portal | Python, OpenCV, MediaPipe | 🟡 WIP | [View](./src/day-02-hand-tracking-portal) |
+| 03…60 | — | — | 🔴 Pending | — |
+
+### 🎁 Gifts (không tính day-slot)
+
+| Gift | Tech | Code |
+| :--- | :--- | :---: |
+| Portal Cam × J.A.R.V.I.S | MediaPipe, Three.js | [View](./gifts/portal-cam-jarvis) |
 
 ---
 
-##  Ground Rules
+## Ground Rules
 
-* **1 Project per day:** Build a working mini-project, tool, or standalone module.
-* **Daily Commit:** Push working code to GitHub before 23:59.
-* **Keep moving forward:** Focus on consistency and speed over perfection.
+* **1 project / day** — mini-project, tool, hoặc module chạy được.
+* **Daily commit** — push trước 23:59.
+* **Keep moving** — consistency & tốc độ hơn polish.
+* **Gifts** — code sẵn / bonus nằm trong `gifts/`, không chiếm `day-XX`.
 
 ---
 
-##  Project Structure
-
-All projects are located inside the `src/` directory, organized by day:
+## Project Structure
 
 ```text
 mini-projects-challenge/
+├── index.html                 # Challenge landing UI
+├── docs/
+│   └── examples/              # Design reference only
+├── gifts/                     # Pre-built gifts (not day slots)
+│   └── portal-cam-jarvis/
 ├── src/
-│   ├── day-01-project-name/
-│   ├── day-02-project-name/
-│   └── ...
-├── .gitignore
+│   ├── day-01-runner-kit-3d/
+│   ├── day-02-hand-tracking-portal/
+│   └── …                      # day-03 → day-60
+├── .gitignore                 # untrack/* ignored (local kits only)
 ├── LICENSE
 └── README.md
+```
+
+### Naming
+
+Mỗi ngày challenge:
+
+```text
+src/day-XX-short-slug/
+```
+
+Quà tặng:
+
+```text
+gifts/<gift-slug>/
+```
+
+### Local only (`untrack/`)
+
+Thư mục `untrack/` chứa **kit / skill cá nhân** dùng khi code với agent — **không** commit, **không** push (đã có trong `.gitignore`).
+
+---
+
+## Quick start (landing)
+
+```bash
+# từ root repo
+npx --yes serve -l 5500 .
+# → http://localhost:5500
+```
+
+Gift demo: http://localhost:5500/gifts/portal-cam-jarvis/

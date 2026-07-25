@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S. - Quantum Core Interface</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- Three.js for true 3D Core -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background matrix / noise layer -->
+    <canvas id="matrixCanvas"></canvas>
+
+    <!-- Cinematic Overlay Effects (Scanlines, Vignette, Bloom) -->
+    <div class="hologram-overlay"></div>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+
+    <!-- Main 3D Perspective Wrapper -->
+    <div class="hud-wrapper" id="hudWrapper">
+
+        <!-- HEADER -->
+        <header class="hud-header">
+            <div class="header-side left-side">
+                <div class="sys-value" id="date">2054.10.27</div>
+                <div class="sys-label" id="clock">15:42:09</div>
+            </div>
+
+            <div class="title-container">
+                <h1 class="glow-title">J.A.R.V.I.S</h1>
+                <div class="subtitle tracking-in-expand">OS v8.1 <span class="dot-sep">|</span> <span class="status-live">ACTIVATED</span></div>
+            </div>
+
+            <div class="header-side right-side">
+                <div class="status-icons">
+                    <span class="mini-icon" title="Neural Link">◈</span>
+                    <span class="mini-icon waveform-mini" title="Voice">〰</span>
+                    <span class="mini-icon lock-icon" title="Encrypted">🔒 <b id="secPct">91%</b></span>
+                    <span class="mini-icon battery-icon" title="Power">🔋</span>
+                </div>
+                <div class="security-row">
+                    <span class="sec-tag"><i class="pip ok"></i>SECURITY</span>
+                    <span class="sec-tag"><i class="pip ok"></i>SECURITY</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN HOLOGRAPHIC LAYOUT -->
+        <main class="hologram-layout">
+
+            <!-- LEFT COLUMN -->
+            <aside class="panel-column left-column">
+                <div class="glass-widget widget-diag">
+                    <div class="widget-header">
+                        <span class="icon">✇</span> AI SYSTEM MONITOR
+                    </div>
+                    <div class="widget-body gauge-row" id="sysGauges"></div>
+                    <div class="mini-chart-wrap">
+                        <div class="mini-chart-label">NEURAL ACTIVITY</div>
+                        <canvas id="neuralActivityCanvas"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-widget widget-network-graph">
+                    <div class="widget-header">
+                        <span class="icon">✦</span> NEURAL NETWORK GRAPH
+                    </div>
+                    <div class="widget-body">
+                        <svg id="neuralGraphSvg" viewBox="0 0 320 160" class="node-graph"></svg>
+                    </div>
+                </div>
+
+                <div class="glass-widget widget-terminal">
+                    <div class="widget-header">
+                        <span class="icon">⌨</span> COMMAND TERMINAL
+                    </div>
+                    <div class="widget-body terminal-log" id="terminalLog"></div>
+                    <div class="command-input-wrapper">
+                        <span class="prompt-arrow">></span>
+                        <input type="text" id="commandInput" placeholder="Awaiting command..." autocomplete="off">
+                    </div>
+                </div>
+            </aside>
+
+            <!-- CENTER 3D CORE (Three.js WebGL) -->
+            <section class="center-core">
+
+                <div class="center-chat glass-widget chat-top">
+                    <div class="widget-header small">
+                        <span class="icon">▣</span> CENTER CHAT WINDOW
+                    </div>
+                    <div class="chat-body" id="chatTop">
+                        <p><span class="chat-tag">AI:</span> Status analysis complete, Mr. Stark. Systems optimal.</p>
+                    </div>
+                </div>
+
+                <div id="three-container"></div>
+
+                <!-- HUD Reticle floating over the 3D core -->
+                <div class="core-ui-overlay">
+                    <svg class="reticle" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="45" stroke="#b478ff" stroke-width="0.3" fill="none" stroke-dasharray="2, 6" />
+                        <circle cx="50" cy="50" r="35" stroke="#00e5ff" stroke-width="0.8" fill="none" opacity="0.4" />
+                        <path d="M 50 2 L 50 8 M 50 92 L 50 98 M 2 50 L 8 50 M 92 50 L 98 50" stroke="#00e5ff" stroke-width="1.5"/>
+                    </svg>
+                    <div class="core-label">QUANTUM AI</div>
+                    <div class="target-lock">SYNCHRONIZED</div>
+                    <div class="coordinates" id="coords">LAT: 34.0522 N | LNG: 118.2437 W</div>
+                </div>
+
+                <div class="center-chat glass-widget chat-bottom">
+                    <div class="widget-header small">
+                        <span class="icon">▣</span> CENTER CHAT WINDOW
+                    </div>
+                    <div class="chat-body" id="chatBottom">
+                        <p><span class="chat-tag">AI:</span> Status analysis complete, Mr. Stark. Systems optimal.</p>
+                    </div>
+                    <div class="chat-input-row">
+                        <input type="text" id="chatInput" placeholder="Bello...">
+                        <button class="send-btn" id="sendBtn">➤</button>
+                    </div>
+                </div>
+
+                <div class="glass-widget voice-mode">
+                    <div class="widget-header small">
+                        <span class="icon">≈</span> VOICE MODE
+                    </div>
+                    <div class="waveform-container">
+                        <canvas id="waveformCanvas"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT COLUMN -->
+            <aside class="panel-column right-column">
+                <div class="glass-widget widget-nav">
+                    <div class="widget-header">
+                        <span class="icon">⊕</span> NAVIGATION
+                    </div>
+                    <div class="widget-body">
+                        <svg id="worldMapSvg" viewBox="0 0 320 160" class="world-map"></svg>
+                    </div>
+                </div>
+
+                <div class="glass-widget widget-knowledge">
+                    <div class="widget-header">
+                        <span class="icon">✧</span> KNOWLEDGE GRAPH
+                    </div>
+                    <div class="widget-body">
+                        <svg id="knowledgeGraphSvg" viewBox="0 0 320 160" class="node-graph"></svg>
+                    </div>
+                </div>
+
+                <div class="glass-widget widget-data-streams">
+                    <div class="widget-header">
+                        <span class="icon">≣</span> DATA STREAMS
+                    </div>
+                    <div class="widget-body power-levels" id="dataStreams"></div>
+                </div>
+
+                <div class="glass-widget widget-net-status">
+                    <div class="widget-header">
+                        <span class="icon">⛁</span> NETWORK STATUS
+                    </div>
+                    <div class="widget-body net-status-list" id="netStatusList"></div>
+                </div>
+            </aside>
+
+        </main>
+
+        <!-- BOTTOM DASHBOARD ROW -->
+        <footer class="hud-footer">
+            <div class="glass-widget widget-mission">
+                <div class="widget-header small center-header">
+                    <span class="icon">◎</span> MISSION DASHBOARD
+                </div>
+                <div class="widget-body gauge-row" id="missionGauges"></div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portal Cam × J.A.R.V.I.S — Quantum Core on Hand</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- Không gian ảo JARVIS (matrix rain) -->
+<canvas id="matrixCanvas" aria-hidden="true"></canvas>
+<div class="space-vignette" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+
+<div id="app">
+  <div id="stage">
+    <video id="webcam" playsinline autoplay muted></video>
+    <canvas id="sceneCanvas"></canvas>
+
+    <div class="hud-top">
+      <div class="brand">
+        J.A.R.V.I.S <small>quantum core · hand ar</small>
+      </div>
+      <div class="status-pill">
+        <span id="statusDot" class="status-dot"></span>
+        <span id="statusText">đang khởi động…</span>
+      </div>
+      <div id="fpsLabel" class="fps-label">— FPS</div>
+    </div>
+
+    <div class="hud-bottom">
+  
+    </div>
+
+    <div id="loadingOverlay">
+      <div class="loader-brand">J.A.R.V.I.S</div>
+      <div class="loader-text" id="loaderText">Đang tải mô hình…</div>
+      <div class="loader-bar"></div>
+      <button type="button" id="loaderRetry" class="loader-retry hidden">Thử lại</button>
+    </div>
+
+    <div id="errorBanner"></div>
+  </div>
+</div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

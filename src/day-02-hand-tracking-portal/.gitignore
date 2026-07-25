@@ -1,0 +1,4 @@
+﻿models/*.task
+models/*.download
+__pycache__/
+*.pyc

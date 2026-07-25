@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>60 Days · 60 Mini Projects</title>
+<meta name="description" content="Challenge 60 ngày — mỗi ngày một mini project. Build, ship, lặp lại.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fffcf9;
+    --bg-elevated: #ffffff;
+    --surface: #f3efe8;
+    --surface-2: #e8e2d8;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --line: rgba(18, 21, 26, 0.08);
+    --line-strong: rgba(18, 21, 26, 0.14);
+    --accent: #0d6e6e;
+    --accent-hover: #0a5757;
+    --accent-soft: rgba(13, 110, 110, 0.1);
+    --accent-ink: #f4fffe;
+    --warm: #ff8c42;
+    --warm-soft: rgba(255, 140, 66, 0.12);
+    --warm-ink: #fff8f3;
+    --pink: #ff9a9e;
+    --good: #2f6b3a;
+    --good-bg: rgba(47, 107, 58, 0.12);
+    --info: #2a4f8f;
+    --info-bg: rgba(42, 79, 143, 0.1);
+    --pending: #6b7280;
+    --pending-bg: rgba(107, 114, 128, 0.12);
+    --wip: #b45309;
+    --wip-bg: rgba(180, 83, 9, 0.12);
+    --shadow-sm: 0 1px 2px rgba(18, 21, 26, 0.05);
+    --shadow-md: 0 8px 24px -12px rgba(18, 21, 26, 0.18);
+    --shadow-lg: 0 20px 50px -24px rgba(18, 21, 26, 0.28);
+    --radius-s: 8px;
+    --radius-m: 14px;
+    --radius-l: 20px;
+    --font: "Instrument Sans", system-ui, -apple-system, sans-serif;
+    --display: "Space Grotesk", "Instrument Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+    --max: 72rem;
+    --nav-h: 4rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0c0f14;
+      --bg-elevated: #12161d;
+      --surface: #171c24;
+      --surface-2: #1e2530;
+      --text: #e8ecf1;
+      --text-muted: #93a0b0;
+      --line: rgba(232, 236, 241, 0.09);
+      --line-strong: rgba(232, 236, 241, 0.14);
+      --accent: #3dbdb5;
+      --accent-hover: #5dcec7;
+      --accent-soft: rgba(61, 189, 181, 0.12);
+      --accent-ink: #061413;
+      --warm: #e8955c;
+      --warm-soft: rgba(232, 149, 92, 0.14);
+      --warm-ink: #1a1008;
+      --pink: #f0a0a4;
+      --good: #6dba7a;
+      --good-bg: rgba(109, 186, 122, 0.14);
+      --info: #7aa2e8;
+      --info-bg: rgba(122, 162, 232, 0.12);
+      --pending: #9aa3b2;
+      --pending-bg: rgba(154, 163, 178, 0.12);
+      --wip: #fbbf24;
+      --wip-bg: rgba(251, 191, 36, 0.12);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px -12px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 20px 50px -20px rgba(0, 0, 0, 0.65);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0c0f14;
+    --bg-elevated: #12161d;
+    --surface: #171c24;
+    --surface-2: #1e2530;
+    --text: #e8ecf1;
+    --text-muted: #93a0b0;
+    --line: rgba(232, 236, 241, 0.09);
+    --line-strong: rgba(232, 236, 241, 0.14);
+    --accent: #3dbdb5;
+    --accent-hover: #5dcec7;
+    --accent-soft: rgba(61, 189, 181, 0.12);
+    --accent-ink: #061413;
+    --warm: #e8955c;
+    --warm-soft: rgba(232, 149, 92, 0.14);
+    --warm-ink: #1a1008;
+    --pink: #f0a0a4;
+    --good: #6dba7a;
+    --good-bg: rgba(109, 186, 122, 0.14);
+    --info: #7aa2e8;
+    --info-bg: rgba(122, 162, 232, 0.12);
+    --pending: #9aa3b2;
+    --pending-bg: rgba(154, 163, 178, 0.12);
+    --wip: #fbbf24;
+    --wip-bg: rgba(251, 191, 36, 0.12);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 8px 24px -12px rgba(0, 0, 0, 0.55);
+    --shadow-lg: 0 20px 50px -20px rgba(0, 0, 0, 0.65);
+  }
+
+  :root[data-theme="light"] {
+    --bg: #fffcf9;
+    --bg-elevated: #ffffff;
+    --surface: #f3efe8;
+    --surface-2: #e8e2d8;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --line: rgba(18, 21, 26, 0.08);
+    --line-strong: rgba(18, 21, 26, 0.14);
+    --accent: #0d6e6e;
+    --accent-hover: #0a5757;
+    --accent-soft: rgba(13, 110, 110, 0.1);
+    --accent-ink: #f4fffe;
+    --warm: #ff8c42;
+    --warm-soft: rgba(255, 140, 66, 0.12);
+    --warm-ink: #fff8f3;
+    --pink: #ff9a9e;
+    --good: #2f6b3a;
+    --good-bg: rgba(47, 107, 58, 0.12);
+    --info: #2a4f8f;
+    --info-bg: rgba(42, 79, 143, 0.1);
+    --pending: #6b7280;
+    --pending-bg: rgba(107, 114, 128, 0.12);
+    --wip: #b45309;
+    --wip-bg: rgba(180, 83, 9, 0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; color-scheme: light dark; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Ambient background — blend of both examples */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 8% -8%, color-mix(in srgb, var(--warm) 16%, transparent), transparent 55%),
+      radial-gradient(ellipse 55% 40% at 95% 8%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 50%),
+      radial-gradient(ellipse 40% 30% at 50% 100%, color-mix(in srgb, var(--pink) 8%, transparent), transparent 50%);
+  }
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--text) 4%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--text) 4%, transparent) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, black, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, black, transparent 75%);
+    opacity: 0.7;
+  }
+
+  h1, h2, h3, h4 {
+    margin: 0;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+    font-family: var(--display);
+  }
+  p { margin: 0; }
+  a { color: inherit; }
+  code, .mono { font-family: var(--mono); font-size: 0.9em; }
+  ::selection { background: var(--warm); color: var(--warm-ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  .wrap {
+    width: min(100% - 2.5rem, var(--max));
+    margin-inline: auto;
+    position: relative;
+    z-index: 1;
+  }
+  @media (max-width: 640px) {
+    .wrap { width: min(100% - 1.5rem, var(--max)); }
+  }
+
+  .text-glow {
+    background: linear-gradient(135deg, var(--warm) 0%, var(--pink) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up {
+    opacity: 0;
+    animation: fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fade-up { opacity: 1; animation: none; }
+  }
+
+  /* —— Topbar —— */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--nav-h);
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  }
+  .topbar-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+  }
+  .brand-mark {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--warm), var(--pink));
+    display: grid;
+    place-items: center;
+    color: #fff;
+    box-shadow: 2px 2px 0 color-mix(in srgb, var(--warm) 35%, transparent);
+    font-size: 0.95rem;
+  }
+  .topnav {
+    display: flex;
+    gap: 0.15rem;
+    margin-left: 0.5rem;
+  }
+  .topnav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.4rem 0.7rem;
+    border-radius: var(--radius-s);
+    transition: color 0.15s, background 0.15s;
+  }
+  .topnav a:hover { color: var(--text); background: var(--surface); }
+  .topbar-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem;
+    gap: 0.15rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+  }
+  .lang-switch button {
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.35rem 0.55rem;
+    border-radius: 999px;
+    transition: color 0.15s, background 0.15s, box-shadow 0.15s;
+  }
+  .lang-switch button[aria-pressed="true"] {
+    background: var(--bg-elevated);
+    color: var(--warm);
+    box-shadow: var(--shadow-sm);
+  }
+  .lang-switch button:hover { color: var(--text); }
+  .theme-toggle {
+    width: 2.25rem;
+    height: 2.25rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    background: var(--bg-elevated);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+  .theme-toggle:hover {
+    color: var(--text);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .theme-toggle svg { width: 1.05rem; height: 1.05rem; }
+  .btn-github {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    background: var(--bg-elevated);
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+    padding: 0.45rem 0.8rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border-radius: var(--radius-s);
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .btn-github:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .btn-github svg { flex-shrink: 0; }
+  @media (max-width: 720px) {
+    .topnav { display: none; }
+    .btn-github span { display: none; }
+    .btn-github { padding: 0.45rem 0.55rem; }
+  }
+
+  /* —— Hero —— */
+  .hero {
+    padding: clamp(2.75rem, 7vw, 5rem) 0 clamp(2rem, 4vw, 3rem);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.9fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+  }
+  @media (max-width: 920px) {
+    .hero-grid { grid-template-columns: 1fr; }
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 1rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: var(--warm-soft);
+    border: 1px solid color-mix(in srgb, var(--warm) 28%, transparent);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--warm);
+    box-shadow: 0 0 0 3px var(--warm-soft);
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    line-height: 1.08;
+    font-weight: 800;
+    max-width: 14ch;
+  }
+  .hero .lead {
+    margin-top: 1.15rem;
+    font-size: 1.08rem;
+    color: var(--text-muted);
+    max-width: 38rem;
+    line-height: 1.65;
+    font-weight: 500;
+  }
+  .hero-note {
+    margin-top: 1.15rem;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.75rem 0.95rem;
+    border-radius: var(--radius-m);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+    background: var(--accent-soft);
+    max-width: 36rem;
+  }
+  .hero-note strong {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 650;
+    color: var(--text);
+    margin-bottom: 0.15rem;
+  }
+  .hero-note span {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .hero-note .badge {
+    flex-shrink: 0;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--bg-elevated);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    border-radius: 999px;
+    padding: 0.28rem 0.55rem;
+    margin-top: 0.1rem;
+  }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1.6rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-family: var(--font);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.72rem 1.2rem;
+    border-radius: var(--radius-s);
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--warm), color-mix(in srgb, var(--pink) 70%, var(--warm)));
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+  .btn-secondary {
+    background: var(--bg-elevated);
+    border-color: var(--line-strong);
+    color: var(--text);
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .btn-ghost {
+    background: transparent;
+    border-color: var(--line);
+    color: var(--text-muted);
+  }
+  .btn-ghost:hover { color: var(--text); border-color: var(--line-strong); }
+  .btn-sm { padding: 0.4rem 0.75rem; font-size: 0.78rem; }
+
+  /* Terminal */
+  .terminal-stage {
+    perspective: 900px;
+    padding: 0.5rem 0.35rem;
+  }
+  .terminal {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    transform-origin: 50% 90%;
+    animation: termSway 2.4s ease-in-out infinite;
+    will-change: transform;
+  }
+  @keyframes termSway {
+    0%, 100% { transform: rotate(-1.25deg) translateX(-8px); }
+    20% { transform: rotate(0.85deg) translateX(5px); }
+    50% { transform: rotate(1.25deg) translateX(8px); }
+    70% { transform: rotate(-0.7deg) translateX(-4px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .terminal { animation: none; }
+  }
+  .terminal:hover {
+    animation-duration: 1.35s;
+  }
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .terminal-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+  .terminal-dot:nth-child(1) { background: #ff5f57; }
+  .terminal-dot:nth-child(2) { background: #febc2e; }
+  .terminal-dot:nth-child(3) { background: #28c840; }
+  .terminal-title {
+    margin-left: 0.45rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+  .terminal-body {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.75;
+    padding: 1.15rem 1.2rem 1.35rem;
+    min-height: 11.5rem;
+  }
+  .t-prompt { color: var(--text-muted); }
+  .t-cmd { color: var(--accent); font-weight: 600; }
+  .t-dim { color: var(--text-muted); }
+  .t-ok { color: var(--good); }
+  .t-warm { color: var(--warm); }
+  .t-line { opacity: 0; animation: tReveal 0.01s linear forwards; }
+  @keyframes tReveal { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .t-line { opacity: 1; animation: none; }
+  }
+
+  /* —— Stats —— */
+  .stats {
+    border-block: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface) 70%, var(--bg));
+    position: relative;
+    z-index: 1;
+  }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  @media (max-width: 760px) {
+    .stats-row { grid-template-columns: 1fr 1fr; }
+  }
+  .stat {
+    padding: 1.35rem 1.1rem;
+    border-right: 1px solid var(--line);
+  }
+  .stat:last-child { border-right: none; }
+  @media (max-width: 760px) {
+    .stat:nth-child(2) { border-right: none; }
+    .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--line); }
+  }
+  .stat-num {
+    font-size: clamp(1.7rem, 3vw, 2.15rem);
+    font-weight: 800;
+    font-family: var(--display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .stat-label {
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* —— Sections —— */
+  section { padding: clamp(3rem, 6vw, 4.5rem) 0; position: relative; z-index: 1; }
+  .sec-head {
+    max-width: 40rem;
+    margin-bottom: 1.5rem;
+  }
+  .sec-head h2 {
+    font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+    font-weight: 700;
+  }
+  .sec-head p {
+    margin-top: 0.65rem;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+  }
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.35rem;
+  }
+  .search-box {
+    position: relative;
+    flex: 1 1 14rem;
+    min-width: 12rem;
+    max-width: 24rem;
+  }
+  .search-box svg {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.1rem;
+    height: 1.1rem;
+    color: var(--warm);
+    pointer-events: none;
+  }
+  .search-box input {
+    width: 100%;
+    font-family: var(--font);
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--bg-elevated);
+    border: 2px solid color-mix(in srgb, var(--warm) 22%, var(--line));
+    border-radius: 999px;
+    padding: 0.65rem 1rem 0.65rem 2.5rem;
+    outline: none;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .search-box input::placeholder { color: var(--text-muted); }
+  .search-box input:focus {
+    border-color: var(--warm);
+    box-shadow: 0 0 0 4px var(--warm-soft);
+  }
+  .tabs {
+    display: inline-flex;
+    padding: 0.25rem;
+    gap: 0.2rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .tab[aria-selected="true"] {
+    background: var(--bg-elevated);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+  .tab:hover { color: var(--text); }
+  .result-count {
+    margin-left: auto;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--warm);
+    background: var(--warm-soft);
+    border: 1px solid color-mix(in srgb, var(--warm) 25%, transparent);
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+    font-family: var(--mono);
+  }
+
+  /* —— Project cards —— */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1rem;
+  }
+  @media (max-width: 980px) {
+    .project-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .project-grid { grid-template-columns: 1fr; }
+  }
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-elevated);
+    border: 2px solid var(--line);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    text-decoration: none;
+    scroll-margin-top: calc(var(--nav-h) + 1rem);
+    min-height: 100%;
+  }
+  .project-card:hover {
+    border-color: color-mix(in srgb, var(--warm) 45%, var(--line));
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px color-mix(in srgb, var(--warm) 12%, transparent),
+                0 10px 10px -5px color-mix(in srgb, var(--warm) 6%, transparent);
+  }
+  .project-card.is-disabled {
+    cursor: default;
+    opacity: 0.85;
+  }
+  .project-card.is-disabled:hover {
+    transform: none;
+    border-color: var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+  .project-card[hidden] { display: none; }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.9rem 1.05rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .card-top .day {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .card-top .day b {
+    color: var(--warm);
+    font-weight: 700;
+  }
+  .card-body {
+    padding: 1.1rem 1.1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+  }
+  .card-body h3 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.25;
+    transition: color 0.15s;
+  }
+  .project-card:not(.is-disabled):hover .card-body h3 {
+    color: var(--warm);
+  }
+  .card-body p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    flex: 1;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .chip {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    padding: 0.22rem 0.5rem;
+    border-radius: var(--radius-s);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--text);
+  }
+  .chip.accent {
+    background: var(--accent-soft);
+    border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+    color: var(--accent);
+  }
+  .card-meta {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--line);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .card-meta .path {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .card-meta .arrow {
+    color: var(--warm);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 0.22rem 0.55rem;
+    border-radius: 999px;
+  }
+  .status-pill .dot {
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .status-pill.done { background: var(--good-bg); color: var(--good); }
+  .status-pill.wip { background: var(--wip-bg); color: var(--wip); }
+  .status-pill.pending { background: var(--pending-bg); color: var(--pending); }
+  .status-pill.gift {
+    background: color-mix(in srgb, var(--pink) 18%, transparent);
+    color: var(--warm);
+  }
+
+  .projects-empty {
+    display: none;
+    text-align: center;
+    padding: 2.75rem 1.25rem;
+    border: 2px dashed var(--line-strong);
+    border-radius: var(--radius-l);
+    background: color-mix(in srgb, var(--surface) 40%, transparent);
+    color: var(--text-muted);
+  }
+  .projects-empty[data-visible="true"] { display: block; }
+  .projects-empty .icon { font-size: 2.5rem; display: block; margin-bottom: 0.75rem; }
+  .projects-empty strong { color: var(--text); display: block; font-size: 1.1rem; margin-bottom: 0.35rem; }
+
+  /* —— Rules —— */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  @media (max-width: 820px) {
+    .rules-grid { grid-template-columns: 1fr; }
+  }
+  .rule {
+    padding: 1.35rem 1.25rem;
+    border-radius: var(--radius-m);
+    border: 1px solid var(--line);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .rule:hover {
+    border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+    transform: translateY(-2px);
+  }
+  .rule .num {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.65rem;
+  }
+  .rule h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+  .rule p {
+    font-size: 0.87rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* —— Structure strip —— */
+  .tree-panel {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-md);
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+  }
+  @media (max-width: 800px) {
+    .tree-panel { grid-template-columns: 1fr; }
+  }
+  .tree-copy {
+    padding: clamp(1.5rem, 3vw, 2.4rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.85rem;
+  }
+  .tree-copy h2 { font-size: clamp(1.35rem, 2.5vw, 1.65rem); }
+  .tree-copy p {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+  .tree-code {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.85;
+    background: var(--surface);
+    padding: clamp(1.5rem, 3vw, 2.2rem);
+    border-left: 1px solid var(--line);
+    overflow-x: auto;
+  }
+  @media (max-width: 800px) {
+    .tree-code { border-left: none; border-top: 1px solid var(--line); }
+  }
+  .tree-code .d { color: var(--accent); font-weight: 500; }
+  .tree-code .f { color: var(--text-muted); }
+  .tree-code .c { color: var(--text-muted); opacity: 0.75; }
+
+  /* —— Footer —— */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 2rem 0 2.5rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    background: color-mix(in srgb, var(--bg-elevated) 80%, transparent);
+  }
+  .foot-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .foot-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--display);
+    font-weight: 700;
+    color: var(--text);
+  }
+  .foot-brand .mark {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 7px;
+    background: linear-gradient(135deg, var(--warm), var(--pink));
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 0.75rem;
+  }
+  .foot-links { display: flex; gap: 1.15rem; flex-wrap: wrap; }
+  .foot-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    transition: color 0.15s;
+  }
+  .foot-links a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="./" class="brand">
+        <span class="brand-mark" aria-hidden="true">🦴</span>
+        <span data-i18n="brand_short">60 Days</span>
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#projects" data-i18n="nav_projects">Projects</a>
+        <a href="#rules" data-i18n="nav_rules">Rules</a>
+        <a href="#structure" data-i18n="nav_structure">Structure</a>
+      </nav>
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="langVi" data-lang="vi" aria-pressed="true">VI</button>
+          <button type="button" id="langEn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn-github" href="https://github.com/KhaiTrang1995/mini-projects-challenge" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" type="button">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <div class="hero-grid">
+          <div class="fade-up" style="animation-delay: 0.05s;">
+            <div class="eyebrow" data-i18n="eyebrow">Recovery → Build time</div>
+            <h1 data-i18n-html="hero_title">60 days. <span class="text-glow">60 projects.</span></h1>
+            <p class="lead" data-i18n="hero_lead">
+              Gãy chân, bó bột 60 ngày — biến thời gian chờ thành chuỗi mini-project mỗi ngày: build, ship, lặp lại.
+            </p>
+            <div class="hero-note" role="note">
+              <span class="badge" data-i18n="note_badge">Rule</span>
+              <div>
+                <strong data-i18n="note_title">1 project / day · commit trước 23:59</strong>
+                <span data-i18n-html="note_body">Ưu tiên consistency và tốc độ hơn hoàn hảo. Mọi project nằm trong <span class="mono">src/day-XX-…</span>.</span>
+              </div>
+            </div>
+            <div class="hero-ctas">
+              <a href="#projects" class="btn btn-primary" data-i18n="cta_browse">Xem projects</a>
+              <a href="#structure" class="btn btn-secondary" data-i18n="cta_structure">Cấu trúc repo</a>
+              <a href="https://github.com/KhaiTrang1995/mini-projects-challenge" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">GitHub →</a>
+            </div>
+          </div>
+
+          <div class="terminal-stage fade-up" style="animation-delay: 0.15s;">
+            <div class="terminal" aria-label="Challenge terminal" id="terminalPanel">
+              <div class="terminal-bar">
+                <span class="terminal-dot"></span>
+                <span class="terminal-dot"></span>
+                <span class="terminal-dot"></span>
+                <span class="terminal-title" id="termTitle">day-log · mini-projects-challenge</span>
+              </div>
+              <div class="terminal-body" id="termBody"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="stats">
+      <div class="wrap">
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-num" id="statTotal">60</div>
+            <div class="stat-label" data-i18n="stat_total">ngày challenge</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" id="statDone">0</div>
+            <div class="stat-label" data-i18n="stat_done">đã ship</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" id="statWip">0</div>
+            <div class="stat-label" data-i18n="stat_wip">đang làm</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" id="statLeft">60</div>
+            <div class="stat-label" data-i18n="stat_left">còn lại</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section id="projects">
+        <div class="sec-head fade-up">
+          <div class="eyebrow" style="margin-bottom: 0.75rem;" data-i18n="projects_eyebrow">Catalog</div>
+          <h2 data-i18n="projects_title">Mini projects</h2>
+          <p data-i18n="projects_desc">Mỗi thẻ là một ngày — mở demo khi sẵn sàng, hoặc xem source trên GitHub.</p>
+        </div>
+
+        <div class="filter-row fade-up" style="animation-delay: 0.08s;">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+            </svg>
+            <input type="search" id="projectSearch" data-i18n-placeholder="search_ph" placeholder="Tìm project, tech, keyword…" aria-label="Search projects" autocomplete="off">
+          </div>
+          <div class="tabs" role="tablist" aria-label="Filter projects">
+            <button class="tab" role="tab" aria-selected="true" data-filter="all" type="button" data-i18n="filter_all">All</button>
+            <button class="tab" role="tab" aria-selected="false" data-filter="done" type="button" data-i18n="filter_done">Done</button>
+            <button class="tab" role="tab" aria-selected="false" data-filter="wip" type="button" data-i18n="filter_wip">WIP</button>
+            <button class="tab" role="tab" aria-selected="false" data-filter="pending" type="button" data-i18n="filter_pending">Pending</button>
+            <button class="tab" role="tab" aria-selected="false" data-filter="gift" type="button" data-i18n="filter_gift">Gifts</button>
+          </div>
+          <span class="result-count" id="resultCount">0</span>
+        </div>
+
+        <div class="projects-empty" id="projectsEmpty" data-visible="false" role="status">
+          <span class="icon">🔍</span>
+          <strong data-i18n="empty_title">Không có project khớp</strong>
+          <span data-i18n="empty_body">Thử keyword khác hoặc chọn filter All.</span>
+        </div>
+
+        <div class="project-grid" id="projectGrid"></div>
+      </section>
+
+      <section id="rules">
+        <div class="sec-head">
+          <div class="eyebrow" style="margin-bottom: 0.75rem;" data-i18n="rules_eyebrow">Ground rules</div>
+          <h2 data-i18n="rules_title">Luật chơi</h2>
+          <p data-i18n="rules_desc">Giữ nhịp — không cần hoàn hảo mỗi ngày, chỉ cần ship.</p>
+        </div>
+        <div class="rules-grid">
+          <article class="rule">
+            <div class="num">01</div>
+            <h3 data-i18n="rule1_title">1 project / ngày</h3>
+            <p data-i18n="rule1_body">Một mini-project, tool, hoặc module độc lập mỗi ngày — đủ chạy được.</p>
+          </article>
+          <article class="rule">
+            <div class="num">02</div>
+            <h3 data-i18n="rule2_title">Daily commit</h3>
+            <p data-i18n="rule2_body">Push code chạy được lên GitHub trước 23:59. Không “để mai gộp”.</p>
+          </article>
+          <article class="rule">
+            <div class="num">03</div>
+            <h3 data-i18n="rule3_title">Tiến lên phía trước</h3>
+            <p data-i18n="rule3_body">Consistency &amp; tốc độ quan trọng hơn polish. Refactor sau nếu cần.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="structure">
+        <div class="tree-panel">
+          <div class="tree-copy">
+            <div class="eyebrow" style="margin-bottom: 0;" data-i18n="struct_eyebrow">Repo layout</div>
+            <h2 data-i18n="struct_title">Cấu trúc thư mục</h2>
+            <p data-i18n-html="struct_body">
+              Mọi mini-project nằm trong <span class="mono">src/day-XX-slug/</span>.
+              Kit cá nhân và tooling agent nằm ngoài repo (không ship).
+            </p>
+            <div class="hero-ctas" style="margin-top: 0.5rem;">
+              <a href="src/" class="btn btn-secondary btn-sm">src/</a>
+              <a href="docs/examples/" class="btn btn-ghost btn-sm">docs/examples/</a>
+            </div>
+          </div>
+          <pre class="tree-code" id="treeCode" aria-label="Repository tree"></pre>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div class="foot-brand">
+        <span class="mark" aria-hidden="true">🦴</span>
+        <span data-i18n="brand">60 Days Challenge</span>
+      </div>
+      <div class="foot-links">
+        <a href="#projects" data-i18n="nav_projects">Projects</a>
+        <a href="https://github.com/KhaiTrang1995/mini-projects-challenge" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span id="footerCopy">© 2026 · Turning recovery into building time.</span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+/* ── i18n ─────────────────────────────────────────── */
+const I18N = {
+  vi: {
+    brand: "Thử thách 60 Ngày",
+    brand_short: "60 Ngày",
+    nav_projects: "Dự án",
+    nav_rules: "Luật chơi",
+    nav_structure: "Cấu trúc",
+    eyebrow: "Hồi phục → Thời gian build",
+    hero_title: '60 ngày. <span class="text-glow">60 dự án.</span>',
+    hero_lead: "Gãy chân, bó bột 60 ngày — biến thời gian chờ thành chuỗi mini-project mỗi ngày: build, ship, lặp lại.",
+    note_badge: "Luật",
+    note_title: "1 project / ngày · commit trước 23:59",
+    note_body: 'Ưu tiên consistency và tốc độ hơn hoàn hảo. Mọi project nằm trong <span class="mono">src/day-XX-…</span>.',
+    cta_browse: "Xem dự án",
+    cta_structure: "Cấu trúc repo",
+    stat_total: "ngày challenge",
+    stat_done: "đã ship",
+    stat_wip: "đang làm",
+    stat_left: "còn lại",
+    projects_eyebrow: "Danh mục",
+    projects_title: "Mini projects",
+    projects_desc: "Mỗi thẻ là một ngày — mở demo khi sẵn sàng, hoặc xem source trên GitHub.",
+    search_ph: "Tìm project, tech, keyword…",
+    filter_all: "Tất cả",
+    filter_done: "Xong",
+    filter_wip: "Đang làm",
+    filter_pending: "Chờ",
+    filter_gift: "Quà tặng",
+    status_gift: "quà tặng",
+    open_gift: "Mở quà",
+    empty_title: "Không có project khớp",
+    empty_body: "Thử keyword khác hoặc chọn Tất cả.",
+    rules_eyebrow: "Luật chơi",
+    rules_title: "Ba nguyên tắc",
+    rules_desc: "Giữ nhịp — không cần hoàn hảo mỗi ngày, chỉ cần ship.",
+    rule1_title: "1 project / ngày",
+    rule1_body: "Một mini-project, tool, hoặc module độc lập mỗi ngày — đủ chạy được.",
+    rule2_title: "Commit hằng ngày",
+    rule2_body: "Push code chạy được lên GitHub trước 23:59. Không “để mai gộp”.",
+    rule3_title: "Tiến lên phía trước",
+    rule3_body: "Consistency & tốc độ quan trọng hơn polish. Refactor sau nếu cần.",
+    struct_eyebrow: "Bố cục repo",
+    struct_title: "Cấu trúc thư mục",
+    struct_body: 'Mọi mini-project nằm trong <span class="mono">src/day-XX-slug/</span>. Kit cá nhân và tooling agent nằm ngoài repo (không ship).',
+    tree_c_landing: "# landing này",
+    tree_c_examples: "# design refs",
+    tree_c_more: "… day-04 → day-60",
+    tree_c_ignore: "# untrack/* bị ignore",
+    status_done: "xong",
+    status_wip: "đang làm",
+    status_pending: "chờ",
+    open_demo: "Mở demo",
+    view_src: "Xem source",
+    coming: "Sắp tới",
+    result: "{n} dự án",
+    footer: "© 2026 · Biến thời gian hồi phục thành thời gian build.",
+    term_title: "day-log · mini-projects-challenge",
+    term_lines: [
+      { html: `<span class="t-ok">✓</span> day-01 shipped · runner-kit-3d`, delay: 0 },
+      { html: `<span class="t-warm">🎁</span> gift · portal-cam-jarvis (pre-built)`, delay: 350 },
+      { html: `<span class="t-prompt">$</span> <span class="t-cmd">python</span> src/day-02-hand-tracking-portal/main.py`, delay: 700 },
+      { html: `<span class="t-dim"># track 2 hands → square portal + filter</span>`, delay: 1100 },
+      { html: `<span class="t-warm">…</span> day-02 WIP · hand tracking portal`, delay: 1500 },
+      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "keep shipping"`, delay: 1900 },
+      { html: `<span class="t-dim">… còn 58 ngày. tiếp tục build.</span>`, delay: 2300 },
+    ],
+  },
+  en: {
+    brand: "60 Days Challenge",
+    brand_short: "60 Days",
+    nav_projects: "Projects",
+    nav_rules: "Rules",
+    nav_structure: "Structure",
+    eyebrow: "Recovery → Build time",
+    hero_title: '60 days. <span class="text-glow">60 projects.</span>',
+    hero_lead: "Broken leg, 60 days in a cast — turn waiting time into one mini-project a day: build, ship, repeat.",
+    note_badge: "Rule",
+    note_title: "1 project / day · commit before 23:59",
+    note_body: 'Consistency over perfection. Every project lives under <span class="mono">src/day-XX-…</span>.',
+    cta_browse: "Browse projects",
+    cta_structure: "Repo structure",
+    stat_total: "challenge days",
+    stat_done: "shipped",
+    stat_wip: "in progress",
+    stat_left: "remaining",
+    projects_eyebrow: "Catalog",
+    projects_title: "Mini projects",
+    projects_desc: "Each card is a day — open the demo when ready, or view source on GitHub.",
+    search_ph: "Search projects, tech, keywords…",
+    filter_all: "All",
+    filter_done: "Done",
+    filter_wip: "WIP",
+    filter_pending: "Pending",
+    filter_gift: "Gifts",
+    status_gift: "gift",
+    open_gift: "Open gift",
+    empty_title: "No projects match",
+    empty_body: "Try another keyword or switch to All.",
+    rules_eyebrow: "Ground rules",
+    rules_title: "Rules of the challenge",
+    rules_desc: "Keep the cadence — ship daily, polish later.",
+    rule1_title: "1 project / day",
+    rule1_body: "A working mini-project, tool, or standalone module every single day.",
+    rule2_title: "Daily commit",
+    rule2_body: "Push working code to GitHub before 23:59. No “batch tomorrow”.",
+    rule3_title: "Keep moving",
+    rule3_body: "Consistency & speed beat perfection. Refactor later if needed.",
+    struct_eyebrow: "Repo layout",
+    struct_title: "Folder structure",
+    struct_body: 'Every mini-project lives in <span class="mono">src/day-XX-slug/</span>. Personal agent kits stay out of the repo.',
+    tree_c_landing: "# this landing",
+    tree_c_examples: "# design refs",
+    tree_c_more: "… day-04 → day-60",
+    tree_c_ignore: "# untrack/* ignored",
+    status_done: "done",
+    status_wip: "wip",
+    status_pending: "pending",
+    open_demo: "Open demo",
+    view_src: "View source",
+    coming: "Coming soon",
+    result: "{n} projects",
+    footer: "© 2026 · Turning recovery into building time.",
+    term_title: "day-log · mini-projects-challenge",
+    term_lines: [
+      { html: `<span class="t-ok">✓</span> day-01 shipped · runner-kit-3d`, delay: 0 },
+      { html: `<span class="t-warm">🎁</span> gift · portal-cam-jarvis (pre-built)`, delay: 350 },
+      { html: `<span class="t-prompt">$</span> <span class="t-cmd">python</span> src/day-02-hand-tracking-portal/main.py`, delay: 700 },
+      { html: `<span class="t-dim"># track 2 hands → square portal + filter</span>`, delay: 1100 },
+      { html: `<span class="t-warm">…</span> day-02 WIP · hand tracking portal`, delay: 1500 },
+      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "keep shipping"`, delay: 1900 },
+      { html: `<span class="t-dim">… 58 days left. keep building.</span>`, delay: 2300 },
+    ],
+  },
+};
+
+/* ── Projects catalog ─────────────────────────────── */
+const PROJECTS = [
+  {
+    day: 1,
+    slug: "day-01-runner-kit-3d",
+    status: "done",
+    title: { vi: "Runner Kit 3D", en: "Runner Kit 3D" },
+    summary: {
+      vi: "Kit game 3D endless-runner cho coding agents — đã release trên agentic-awesome-kits.",
+      en: "3D endless-runner skill kit for coding agents — released on agentic-awesome-kits.",
+    },
+    tags: ["3d", "game", "kits", "runner"],
+    path: "src/day-01-runner-kit-3d/",
+    demo: "https://github.com/KhaiTrang1995/agentic-awesome-kits/tree/main/kits/software/runner-kit-3d",
+  },
+  {
+    day: 2,
+    slug: "day-02-hand-tracking-portal",
+    status: "wip",
+    title: { vi: "Hand Tracking Portal", en: "Hand Tracking Portal" },
+    summary: {
+      vi: "OpenCV + MediaPipe — ô vuông portal 2 tay, filter fill bên trong, đổi filter khi chụm tay.",
+      en: "OpenCV + MediaPipe — two-hand portal square, filter fill inside, cycle filter on close.",
+    },
+    tags: ["python", "opencv", "mediapipe", "cv"],
+    path: "src/day-02-hand-tracking-portal/",
+    demo: null,
+  },
+  // Bonus gifts — pre-built, không tính slot 60 ngày challenge
+  {
+    day: null,
+    slug: "gift-portal-cam-jarvis",
+    status: "gift",
+    title: { vi: "🎁 Portal Cam × J.A.R.V.I.S", en: "🎁 Portal Cam × J.A.R.V.I.S" },
+    summary: {
+      vi: "Quà tặng — code sẵn trước challenge. Xóa nền webcam + lõi Quantum 3D trên lòng bàn tay.",
+      en: "Gift — pre-built before the challenge. Webcam background removal + Quantum core on palm.",
+    },
+    tags: ["gift", "mediapipe", "three.js", "ar"],
+    path: "gifts/portal-cam-jarvis/",
+    demo: "gifts/portal-cam-jarvis/index.html",
+  },
+];
+
+/* fill remaining days as pending placeholders for the 60-day board */
+for (let d = 3; d <= 60; d++) {
+  const n = String(d).padStart(2, "0");
+  PROJECTS.push({
+    day: d,
+    slug: `day-${n}-pending`,
+    status: "pending",
+    title: { vi: `Day ${n} — chờ ship`, en: `Day ${n} — pending` },
+    summary: {
+      vi: "Slot trống trong challenge 60 ngày. Sẽ được đặt tên khi ship.",
+      en: "Empty slot in the 60-day challenge. Named when shipped.",
+    },
+    tags: ["pending"],
+    path: `src/day-${n}-…/`,
+    demo: null,
+  });
+}
+
+const TOTAL_DAYS = 60;
+let currentLang = localStorage.getItem("mpc-lang") || "vi";
+let currentFilter = "all";
+
+/* ── Theme ────────────────────────────────────────── */
+const sunSVG = `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>`;
+const moonSVG = `<path d="M21 14.5A8.5 8.5 0 1 1 9.5 3a7 7 0 0 0 11.5 11.5z"/>`;
+
+function getPreferredTheme() {
+  const saved = localStorage.getItem("mpc-theme");
+  if (saved === "light" || saved === "dark") return saved;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("mpc-theme", theme);
+  const icon = document.getElementById("themeIcon");
+  if (icon) icon.innerHTML = theme === "dark" ? sunSVG : moonSVG;
+}
+applyTheme(getPreferredTheme());
+document.getElementById("themeToggle").addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(next);
+});
+
+/* ── i18n apply ───────────────────────────────────── */
+function t(key) {
+  return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+}
+function renderTree() {
+  const tree = document.getElementById("treeCode");
+  if (!tree) return;
+  tree.innerHTML =
+`<span class="d">mini-projects-challenge/</span>
+├── <span class="f">index.html</span>                 <span class="c">${t("tree_c_landing")}</span>
+├── <span class="d">docs/examples/</span>              <span class="c">${t("tree_c_examples")}</span>
+├── <span class="d">gifts/</span>                     <span class="c"># pre-built gifts</span>
+│   └── <span class="d">portal-cam-jarvis/</span>
+├── <span class="d">src/</span>
+│   ├── <span class="d">day-01-runner-kit-3d/</span>
+│   ├── <span class="d">day-02-hand-tracking-portal/</span>
+│   └── <span class="c">${t("tree_c_more")}</span>
+├── <span class="f">README.md</span>
+├── <span class="f">LICENSE</span>
+└── <span class="f">.gitignore</span>                 <span class="c">${t("tree_c_ignore")}</span>`;
+}
+function applyI18n() {
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    el.textContent = t(el.getAttribute("data-i18n"));
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    el.innerHTML = t(el.getAttribute("data-i18n-html"));
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    el.placeholder = t(el.getAttribute("data-i18n-placeholder"));
+  });
+  document.querySelectorAll(".lang-switch button").forEach((btn) => {
+    btn.setAttribute("aria-pressed", btn.dataset.lang === currentLang ? "true" : "false");
+  });
+  document.getElementById("footerCopy").textContent = t("footer");
+  document.getElementById("termTitle").textContent = t("term_title");
+  document.title = currentLang === "vi"
+    ? "60 Ngày · 60 Mini Projects"
+    : "60 Days · 60 Mini Projects";
+  renderTree();
+  renderProjects();
+  updateStats();
+  playTerminal();
+}
+document.querySelectorAll(".lang-switch button").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    currentLang = btn.dataset.lang;
+    localStorage.setItem("mpc-lang", currentLang);
+    applyI18n();
+  });
+});
+
+/* ── Stats ────────────────────────────────────────── */
+function updateStats() {
+  const done = PROJECTS.filter((p) => p.status === "done").length;
+  const wip = PROJECTS.filter((p) => p.status === "wip").length;
+  const pendingSlots = TOTAL_DAYS - done - wip;
+  document.getElementById("statTotal").textContent = TOTAL_DAYS;
+  document.getElementById("statDone").textContent = done;
+  document.getElementById("statWip").textContent = wip;
+  document.getElementById("statLeft").textContent = pendingSlots;
+}
+
+/* ── Render cards ─────────────────────────────────── */
+function statusClass(s) {
+  if (s === "done") return "done";
+  if (s === "wip") return "wip";
+  if (s === "gift") return "gift";
+  return "pending";
+}
+
+function projectHaystack(p) {
+  return [
+    p.slug,
+    p.title.en,
+    p.title.vi,
+    p.summary.en,
+    p.summary.vi,
+    (p.tags || []).join(" "),
+    String(p.day),
+  ].join(" ").toLowerCase();
+}
+
+function renderProjects() {
+  const q = (document.getElementById("projectSearch").value || "").toLowerCase().trim();
+  const grid = document.getElementById("projectGrid");
+  grid.innerHTML = "";
+
+  // Default: real projects + a few upcoming pending slots.
+  // Search / pending filter expands the pending list.
+  const pendingPreviewLimit = currentFilter === "pending" ? 12 : 3;
+  let pendingShown = 0;
+
+  const list = PROJECTS.filter((p) => {
+    if (currentFilter !== "all" && p.status !== currentFilter) return false;
+    if (q) return projectHaystack(p).includes(q);
+    // Default "all": show challenge days + gifts, only a few pending slots
+    if (p.status === "pending") {
+      pendingShown += 1;
+      return pendingShown <= pendingPreviewLimit;
+    }
+    return true;
+  });
+
+  document.getElementById("resultCount").textContent = t("result").replace("{n}", list.length);
+  document.getElementById("projectsEmpty").dataset.visible = list.length ? "false" : "true";
+
+  list.forEach((p, i) => {
+    const isPending = p.status === "pending";
+    const isGift = p.status === "gift";
+    const href = p.demo || (p.status !== "pending" ? p.path : null);
+    const el = document.createElement(href ? "a" : "div");
+    if (href) {
+      el.href = href;
+      if (href.startsWith("http")) {
+        el.target = "_blank";
+        el.rel = "noopener noreferrer";
+      }
+    }
+    el.className = `project-card fade-up${isPending ? " is-disabled" : ""}`;
+    el.style.animationDelay = `${Math.min(i, 12) * 0.04}s`;
+    el.id = `project-${p.slug}`;
+    el.dataset.status = p.status;
+    el.dataset.search = [
+      p.slug, p.title.en, p.title.vi, ...(p.tags || []),
+    ].join(" ").toLowerCase();
+
+    const statusLabel = t(`status_${p.status}`);
+    const cta =
+      isGift && p.demo ? t("open_gift") :
+      p.demo ? t("open_demo") :
+      p.status === "pending" ? t("coming") :
+      t("view_src");
+    const shortSlug = isGift
+      ? (p.slug.replace(/^gift-/, "") || "gift")
+      : (p.slug.split("-").slice(2).join("-") || "—");
+    const dayLabel = isGift
+      ? `<b>GIFT</b> · ${shortSlug}`
+      : `<b>DAY ${String(p.day).padStart(2, "0")}</b> · ${shortSlug}`;
+
+    el.innerHTML = `
+      <div class="card-top">
+        <span class="day">${dayLabel}</span>
+        <span class="status-pill ${statusClass(p.status)}"><span class="dot"></span>${statusLabel}</span>
+      </div>
+      <div class="card-body">
+        <h3>${p.title[currentLang] || p.title.en}</h3>
+        <p>${p.summary[currentLang] || p.summary.en}</p>
+        <div class="chips">
+          ${(p.tags || []).slice(0, 4).map((tag, ti) =>
+            `<span class="chip${ti === 0 ? " accent" : ""}">#${tag}</span>`
+          ).join("")}
+        </div>
+        <div class="card-meta">
+          <span class="path">${p.path}</span>
+          <span class="arrow">${cta} →</span>
+        </div>
+      </div>
+    `;
+    grid.appendChild(el);
+  });
+}
+
+document.getElementById("projectSearch").addEventListener("input", renderProjects);
+document.querySelectorAll(".tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", "false"));
+    tab.setAttribute("aria-selected", "true");
+    currentFilter = tab.dataset.filter;
+    renderProjects();
+  });
+});
+
+/* ── Terminal animation ───────────────────────────── */
+function playTerminal() {
+  const body = document.getElementById("termBody");
+  if (!body) return;
+  body.innerHTML = "";
+  const lines = t("term_lines") || I18N.en.term_lines;
+  lines.forEach((line) => {
+    const div = document.createElement("div");
+    div.className = "t-line";
+    div.style.animationDelay = `${line.delay}ms`;
+    div.innerHTML = line.html;
+    body.appendChild(div);
+  });
+}
+
+/* ── Boot ─────────────────────────────────────────── */
+applyI18n();
+</script>
+</body>
+</html>

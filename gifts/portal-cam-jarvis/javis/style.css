@@ -1,0 +1,345 @@
+:root {
+    --primary: #12eaff;
+    --primary-dim: rgba(0, 229, 255, 0.22);
+    --secondary: #ffb733;
+    --alert: #ff3333;
+    --purple: #c48bff;
+    --purple-glow: #9d5bff;
+    --bg-dark: #020914;
+    --glass-bg: rgba(12, 35, 60, 0.65);
+    --glass-border: rgba(0, 229, 255, 0.5);
+    --ok-green: #3dffc0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-dark);
+    background: radial-gradient(circle at center, #0a2436 0%, #031020 100%);
+    color: var(--primary);
+    font-family: 'Rajdhani', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    perspective: 1200px;
+}
+
+/* =========================================
+   BACKGROUND MATRIX CANVAS
+========================================= */
+#matrixCanvas {
+    position: fixed; inset: 0; z-index: 0; opacity: 0.35;
+}
+
+/* =========================================
+   POST-PROCESSING CINEMATIC EFFECTS
+========================================= */
+.scanlines {
+    position: fixed; inset: 0; pointer-events: none; z-index: 100;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0.2));
+    background-size: 100% 4px;
+    animation: scan 10s linear infinite;
+}
+.vignette {
+    position: fixed; inset: 0; pointer-events: none; z-index: 99;
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 10, 25, 0.6) 100%);
+}
+.hologram-overlay {
+    position: fixed; inset: 0; pointer-events: none; z-index: 98;
+    background: radial-gradient(circle at center, var(--primary-dim) 0%, transparent 60%);
+    mix-blend-mode: screen;
+    opacity: 0.8;
+    animation: pulseGlow 4s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   PARALLAX WRAPPER
+========================================= */
+.hud-wrapper {
+    position: relative;
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    padding: 18px 34px 10px;
+    z-index: 10;
+    transform-style: preserve-3d;
+    gap: 8px;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+.hud-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    height: 64px; flex-shrink: 0; position: relative;
+    transform: translateZ(20px);
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+    gap: 20px;
+}
+.header-side {
+    display: flex; flex-direction: column;
+    font-family: 'Orbitron', sans-serif; letter-spacing: 2px;
+}
+.left-side { align-items: flex-start; }
+.right-side { align-items: flex-end; gap: 6px; }
+.sys-label { font-size: 0.75rem; color: rgba(0, 229, 255, 0.6); }
+.sys-value { font-size: 1.2rem; text-shadow: 0 0 10px var(--primary); }
+
+.status-icons { display: flex; gap: 10px; font-size: 1rem; align-items: center; }
+.mini-icon { display: flex; align-items: center; gap: 4px; font-size: 0.85rem; opacity: 0.9; }
+.mini-icon b { font-family: 'Orbitron', sans-serif; color: var(--ok-green); font-size: 0.8rem; }
+.security-row { display: flex; gap: 10px; font-family: 'Share Tech Mono', monospace; font-size: 0.7rem; letter-spacing: 1px; margin-top: 4px; }
+.sec-tag { display: flex; align-items: center; gap: 5px; color: var(--ok-green); }
+.pip { width: 6px; height: 6px; border-radius: 50%; background: var(--ok-green); box-shadow: 0 0 6px var(--ok-green); display: inline-block; }
+
+.title-container {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    text-align: center;
+}
+.glow-title {
+    font-family: 'Orbitron', sans-serif; font-size: 2.2rem; font-weight: 900; letter-spacing: 10px;
+    margin: 0; text-shadow: 0 0 18px var(--primary), 0 0 40px var(--purple-glow), 0 0 60px rgba(0,229,255,0.4);
+    background: linear-gradient(180deg, #ffffff 0%, var(--primary) 55%, var(--purple) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: titleFlicker 6s ease-in-out infinite;
+}
+.subtitle {
+    font-size: 0.8rem; letter-spacing: 5px; color: rgba(0, 229, 255, 0.7);
+    margin-top: 2px;
+}
+.dot-sep { color: rgba(0,229,255,0.3); margin: 0 4px; }
+.status-live { color: var(--ok-green); text-shadow: 0 0 8px var(--ok-green); }
+
+/* =========================================
+   MAIN LAYOUT & 3D COLUMNS
+========================================= */
+.hologram-layout {
+    display: flex; flex: 1; justify-content: space-between; align-items: stretch;
+    position: relative;
+    transform-style: preserve-3d;
+    min-height: 0;
+    gap: 10px;
+}
+
+.panel-column {
+    display: flex; flex-direction: column; gap: 12px;
+    width: 300px;
+    z-index: 20;
+    min-height: 0;
+}
+.left-column { transform: rotateY(12deg) translateZ(30px); }
+.right-column { transform: rotateY(-12deg) translateZ(30px); }
+
+.panel-column .glass-widget { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+
+/* =========================================
+   PREMIUM GLASS WIDGETS
+========================================= */
+.glass-widget {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5), inset 0 0 20px rgba(0, 229, 255, 0.14);
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s, border-color 0.3s;
+    animation: widgetPulse 5s ease-in-out infinite;
+}
+.glass-widget:hover {
+    border-color: rgba(0, 229, 255, 0.7);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6), inset 0 0 30px rgba(0, 229, 255, 0.22);
+}
+.glass-widget::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 30%; height: 2px; background: var(--primary);
+    box-shadow: 0 0 12px var(--primary), 0 0 22px var(--primary);
+    animation: edgeGlow 3s ease-in-out infinite alternate;
+}
+.glass-widget::after {
+    content: ''; position: absolute; bottom: 0; right: 0;
+    width: 30%; height: 2px; background: var(--primary);
+    box-shadow: 0 0 12px var(--primary), 0 0 22px var(--primary);
+    animation: edgeGlow 3s ease-in-out infinite alternate-reverse;
+}
+
+.widget-header {
+    font-family: 'Orbitron', sans-serif; font-size: 0.75rem; letter-spacing: 2.5px;
+    margin-bottom: 10px; border-bottom: 1px solid rgba(0,229,255,0.2);
+    padding-bottom: 7px; display: flex; align-items: center; gap: 8px;
+    flex-shrink: 0;
+}
+.widget-header.small { font-size: 0.65rem; margin-bottom: 6px; padding-bottom: 5px; }
+.widget-header.center-header { justify-content: center; }
+.widget-body {
+    flex: 1; display: flex; flex-direction: column; font-size: 0.95rem; line-height: 1.5;
+    min-height: 0;
+}
+
+/* --- Gauges (circular) --- */
+.gauge-row { flex-direction: row; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 6px; }
+.gauge-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.gauge-item svg { display: block; }
+.gauge-ring-bg { fill: none; stroke: rgba(0,229,255,0.12); }
+.gauge-ring-fill { fill: none; stroke: var(--primary); stroke-linecap: round; filter: drop-shadow(0 0 6px var(--primary)); transition: stroke-dashoffset 1s ease-out; }
+.gauge-ring-fill.warn { stroke: var(--secondary); filter: drop-shadow(0 0 4px var(--secondary)); }
+.gauge-ring-fill.purple { stroke: var(--purple); filter: drop-shadow(0 0 4px var(--purple)); }
+.gauge-value { font-family: 'Orbitron', sans-serif; font-size: 0.95rem; fill: #fff; text-anchor: middle; dominant-baseline: middle; }
+.gauge-label { font-size: 0.6rem; letter-spacing: 1px; text-align: center; color: rgba(0,229,255,0.7); font-family: 'Share Tech Mono', monospace; text-transform: uppercase; }
+
+/* --- mini chart (neural activity) --- */
+.mini-chart-wrap { margin-top: 10px; flex-shrink: 0; }
+.mini-chart-label { font-size: 0.62rem; letter-spacing: 1.5px; color: rgba(0,229,255,0.6); margin-bottom: 4px; font-family: 'Share Tech Mono', monospace; }
+#neuralActivityCanvas { width: 100%; height: 46px; display: block; }
+
+/* --- node graphs (neural / knowledge) --- */
+.node-graph, .world-map { width: 100%; height: 100%; min-height: 100px; }
+.node-line { stroke: rgba(0,229,255,0.35); stroke-width: 1; }
+.node-line.active { stroke: var(--purple); stroke-width: 1.2; opacity: 0.8; }
+.node-dot { fill: var(--primary); filter: drop-shadow(0 0 6px var(--primary)); }
+.node-dot.purple { fill: var(--purple); filter: drop-shadow(0 0 7px var(--purple)); }
+.node-ring { fill: none; stroke: rgba(0,229,255,0.4); stroke-width: 0.8; }
+.node-pulse-dot { fill: #eafcff; filter: drop-shadow(0 0 6px var(--primary)) drop-shadow(0 0 10px var(--primary)); }
+.node-pulse-dot.purple { fill: #f1e6ff; filter: drop-shadow(0 0 6px var(--purple)) drop-shadow(0 0 10px var(--purple)); }
+
+/* --- world map --- */
+.map-dot { fill: rgba(0,229,255,0.75); }
+.map-dot.active { fill: var(--purple); filter: drop-shadow(0 0 4px var(--purple)); }
+.map-grid { stroke: rgba(0,229,255,0.15); stroke-width: 0.5; fill: none; }
+.map-pulse { fill: none; stroke: var(--purple); stroke-width: 1; opacity: 0; }
+
+/* --- Data streams --- */
+.power-row { margin-bottom: 10px; flex-shrink: 0; }
+.power-label { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px; font-family: 'Share Tech Mono', monospace; letter-spacing: 0.5px; }
+.power-bar-bg { width: 100%; height: 4px; background: rgba(0,0,0,0.6); position: relative; border-radius: 2px; overflow: hidden; }
+.power-bar-fill { height: 100%; background: var(--primary); box-shadow: 0 0 10px var(--primary); transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.ds-chart-wrap { margin-top: auto; flex-shrink: 0; }
+#dsMiniCanvas { width: 100%; height: 34px; display: block; }
+
+/* --- Network status list --- */
+.net-status-list { font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; gap: 5px; overflow-y: auto; }
+.net-row { display: flex; justify-content: space-between; gap: 8px; opacity: 0.85; }
+.net-row .n-name { color: rgba(0,229,255,0.8); }
+.net-row .n-val { color: var(--ok-green); }
+.net-row .n-val.slow { color: var(--secondary); }
+
+/* --- Neural Waveform / Voice --- */
+.waveform-container { height: 100%; min-height: 44px; position: relative; flex: 1; }
+#waveformCanvas { width: 100%; height: 100%; display: block; }
+.voice-mode { flex-shrink: 0; padding: 10px 16px; }
+
+/* --- Command Terminal --- */
+.terminal-log { flex: 1; overflow-y: auto; font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; margin-bottom: 8px; min-height: 60px; }
+.terminal-log p { margin-bottom: 4px; opacity: 0.65; }
+.terminal-log p:last-child { opacity: 1; text-shadow: 0 0 5px var(--primary); }
+
+.command-input-wrapper { display: flex; align-items: center; gap: 10px; border-top: 1px solid rgba(0,229,255,0.2); padding-top: 8px; flex-shrink: 0; }
+#commandInput { background: transparent; border: none; outline: none; color: var(--primary); font-family: 'Rajdhani', sans-serif; font-size: 1rem; width: 100%; text-shadow: 0 0 5px var(--primary); }
+#commandInput::placeholder { color: rgba(0,229,255,0.3); text-shadow: none; }
+
+/* =========================================
+   CENTER 3D WEBGL CORE
+========================================= */
+.center-core {
+    flex: 1;
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    z-index: 5;
+    min-width: 0;
+    padding: 4px 0;
+}
+#three-container { 
+    position: absolute; inset: 0; 
+    pointer-events: none; 
+    display: flex; align-items: center; justify-content: center;
+}
+
+.core-ui-overlay {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: min(56vh, 480px); height: min(56vh, 480px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    pointer-events: none;
+    z-index: 6;
+}
+.reticle { width: 100%; height: 100%; position: absolute; animation: spinSlow 40s linear infinite; opacity: 0.4; }
+.core-label {
+    position: absolute; top: 52%; transform: translateY(-50%);
+    font-family: 'Orbitron', sans-serif; font-size: 0.85rem; letter-spacing: 4px;
+    color: var(--purple); text-shadow: 0 0 10px var(--purple-glow);
+}
+.target-lock { position: absolute; bottom: 8%; font-family: 'Orbitron', sans-serif; font-size: 1rem; letter-spacing: 4px; color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+.coordinates { position: absolute; bottom: 2%; font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; opacity: 0.7; }
+
+/* --- Chat windows --- */
+.center-chat {
+    width: 92%;
+    max-width: 520px;
+    z-index: 15;
+    flex-shrink: 0;
+}
+.chat-body { font-size: 0.85rem; min-height: 34px; max-height: 90px; overflow-y: auto; }
+.chat-body p { margin-bottom: 4px; opacity: 0.9; }
+.chat-tag { color: var(--purple); font-weight: 600; margin-right: 4px; }
+.chat-input-row { display: flex; align-items: center; gap: 8px; border-top: 1px solid rgba(0,229,255,0.2); padding-top: 8px; margin-top: 8px; }
+#chatInput { flex: 1; background: transparent; border: none; outline: none; color: var(--primary); font-family: 'Rajdhani', sans-serif; font-size: 0.95rem; }
+#chatInput::placeholder { color: rgba(0,229,255,0.35); }
+.send-btn { background: transparent; border: 1px solid rgba(0,229,255,0.4); color: var(--primary); border-radius: 4px; padding: 4px 10px; cursor: pointer; font-size: 0.9rem; transition: all 0.2s; }
+.send-btn:hover { background: rgba(0,229,255,0.15); box-shadow: 0 0 10px var(--primary); }
+
+/* =========================================
+   FOOTER / MISSION DASHBOARD
+========================================= */
+.hud-footer {
+    flex-shrink: 0;
+    display: flex; justify-content: center;
+    transform: translateZ(10px);
+}
+.widget-mission { width: min(680px, 90%); padding: 10px 20px; }
+.widget-mission .gauge-row { gap: 20px; }
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+@keyframes scan { 0% { background-position: 0 0; } 100% { background-position: 0 100vh; } }
+@keyframes pulseGlow { 0% { opacity: 0.45; } 100% { opacity: 0.8; } }
+@keyframes spinSlow { 100% { transform: rotate(360deg); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+@keyframes tracking-in-expand { 0% { letter-spacing: -0.5em; opacity: 0; } 40% { opacity: 0.6; } 100% { opacity: 1; } }
+.tracking-in-expand { animation: tracking-in-expand 1.2s cubic-bezier(0.215, 0.610, 0.355, 1.000) both; }
+@keyframes widgetPulse {
+    0%, 100% { box-shadow: 0 8px 32px rgba(0,0,0,0.5), inset 0 0 20px rgba(0, 229, 255, 0.14); }
+    50% { box-shadow: 0 8px 36px rgba(0,0,0,0.55), inset 0 0 30px rgba(0, 229, 255, 0.26); }
+}
+@keyframes edgeGlow {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+@keyframes titleFlicker {
+    0%, 92%, 100% { filter: brightness(1); }
+    94% { filter: brightness(1.25); }
+    96% { filter: brightness(0.9); }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: rgba(0,229,255,0.3); border-radius: 2px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media (max-width: 1400px) {
+    .panel-column { width: 260px; }
+}
+@media (max-width: 1100px) {
+    body { overflow-y: auto; height: auto; }
+    .hud-wrapper { height: auto; }
+    .hologram-layout { flex-direction: column; }
+    .panel-column { width: 100%; transform: none !important; flex-direction: row; flex-wrap: wrap; }
+    .panel-column .glass-widget { min-width: 260px; }
+    .center-core { min-height: 480px; }
+    .core-ui-overlay { position: relative; top: auto; left: auto; transform: none; margin: 10px auto; }
+}
