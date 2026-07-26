@@ -977,6 +977,111 @@
     transition: color 0.15s;
   }
   .foot-links a:hover { color: var(--accent); }
+
+  /* —— Demo videos —— */
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.1rem;
+  }
+  @media (max-width: 720px) {
+    .demo-grid { grid-template-columns: 1fr; }
+  }
+  .demo-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-elevated);
+    border: 2px solid var(--line);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.22s, transform 0.22s, box-shadow 0.22s;
+  }
+  .demo-card:hover {
+    border-color: color-mix(in srgb, var(--warm) 45%, var(--line));
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+  .demo-thumb {
+    position: relative;
+    aspect-ratio: 9 / 12;
+    max-height: 280px;
+    background:
+      radial-gradient(ellipse 80% 60% at 30% 20%, color-mix(in srgb, var(--warm) 35%, transparent), transparent 55%),
+      radial-gradient(ellipse 70% 50% at 80% 80%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 50%),
+      linear-gradient(160deg, var(--surface) 0%, var(--bg-elevated) 100%);
+    display: grid;
+    place-items: center;
+  }
+  .demo-thumb .play {
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--warm) 92%, #fff);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--warm) 40%, transparent);
+    transition: transform 0.2s;
+  }
+  .demo-card:hover .play { transform: scale(1.08); }
+  .demo-thumb .play svg { width: 1.25rem; height: 1.25rem; margin-left: 2px; }
+  .demo-thumb .badge-tt {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.28rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.45);
+    color: #fff;
+    backdrop-filter: blur(6px);
+  }
+  .demo-body {
+    padding: 1.1rem 1.15rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex: 1;
+  }
+  .demo-body .day-tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--warm);
+  }
+  .demo-body h3 {
+    font-size: 1.12rem;
+    font-weight: 700;
+  }
+  .demo-body p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    flex: 1;
+  }
+  .demo-body .cta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.35rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--line);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--warm);
+  }
+  .demo-body .cta-row span.muted {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
 </style>
 </head>
 <body>
@@ -989,6 +1094,7 @@
         <span data-i18n="brand_short">60 Days</span>
       </a>
       <nav class="topnav" aria-label="Primary">
+        <a href="#demos" data-i18n="nav_demos">Demos</a>
         <a href="#projects" data-i18n="nav_projects">Projects</a>
         <a href="#rules" data-i18n="nav_rules">Rules</a>
         <a href="#structure" data-i18n="nav_structure">Structure</a>
@@ -1027,9 +1133,9 @@
               </div>
             </div>
             <div class="hero-ctas">
-              <a href="#projects" class="btn btn-primary" data-i18n="cta_browse">Xem projects</a>
-              <a href="#structure" class="btn btn-secondary" data-i18n="cta_structure">Cấu trúc repo</a>
-              <a href="https://github.com/KhaiTrang1995/mini-projects-challenge" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">GitHub →</a>
+              <a href="#demos" class="btn btn-primary" data-i18n="cta_demos">Xem demo</a>
+              <a href="#projects" class="btn btn-secondary" data-i18n="cta_browse">Xem projects</a>
+              <a href="#structure" class="btn btn-ghost" data-i18n="cta_structure">Cấu trúc repo</a>
             </div>
           </div>
 
@@ -1072,6 +1178,15 @@
     </div>
 
     <div class="wrap">
+      <section id="demos">
+        <div class="sec-head fade-up">
+          <div class="eyebrow" style="margin-bottom: 0.75rem;" data-i18n="demos_eyebrow">Watch</div>
+          <h2 data-i18n="demos_title">Demo videos</h2>
+          <p data-i18n="demos_desc">Clip TikTok theo từng ngày — bấm để xem trên TikTok.</p>
+        </div>
+        <div class="demo-grid" id="demoGrid"></div>
+      </section>
+
       <section id="projects">
         <div class="sec-head fade-up">
           <div class="eyebrow" style="margin-bottom: 0.75rem;" data-i18n="projects_eyebrow">Catalog</div>
@@ -1157,7 +1272,9 @@
         <span data-i18n="brand">60 Days Challenge</span>
       </div>
       <div class="foot-links">
+        <a href="#demos" data-i18n="nav_demos">Demos</a>
         <a href="#projects" data-i18n="nav_projects">Projects</a>
+        <a href="https://www.tiktok.com/@techspherexai" target="_blank" rel="noopener noreferrer">TikTok</a>
         <a href="https://github.com/KhaiTrang1995/mini-projects-challenge" target="_blank" rel="noopener noreferrer">GitHub</a>
         <span id="footerCopy">© 2026 · Turning recovery into building time.</span>
       </div>
@@ -1170,6 +1287,7 @@ const I18N = {
   vi: {
     brand: "Thử thách 60 Ngày",
     brand_short: "60 Ngày",
+    nav_demos: "Demo",
     nav_projects: "Dự án",
     nav_rules: "Luật chơi",
     nav_structure: "Cấu trúc",
@@ -1179,8 +1297,14 @@ const I18N = {
     note_badge: "Luật",
     note_title: "1 project / ngày · commit trước 23:59",
     note_body: 'Ưu tiên consistency và tốc độ hơn hoàn hảo. Mọi project nằm trong <span class="mono">src/day-XX-…</span>.',
+    cta_demos: "Xem demo",
     cta_browse: "Xem dự án",
     cta_structure: "Cấu trúc repo",
+    demos_eyebrow: "Xem ngay",
+    demos_title: "Video demo",
+    demos_desc: "Clip TikTok theo từng ngày — bấm thẻ để mở video.",
+    watch_tiktok: "Xem trên TikTok",
+    open_video: "Xem video",
     stat_total: "ngày challenge",
     stat_done: "đã ship",
     stat_wip: "đang làm",
@@ -1225,17 +1349,17 @@ const I18N = {
     term_title: "day-log · mini-projects-challenge",
     term_lines: [
       { html: `<span class="t-ok">✓</span> day-01 shipped · runner-kit-3d`, delay: 0 },
-      { html: `<span class="t-warm">🎁</span> gift · portal-cam-jarvis (pre-built)`, delay: 350 },
-      { html: `<span class="t-prompt">$</span> <span class="t-cmd">python</span> src/day-02-hand-tracking-portal/main.py`, delay: 700 },
-      { html: `<span class="t-dim"># track 2 hands → square portal + filter</span>`, delay: 1100 },
-      { html: `<span class="t-warm">…</span> day-02 WIP · hand tracking portal`, delay: 1500 },
-      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "keep shipping"`, delay: 1900 },
-      { html: `<span class="t-dim">… còn 58 ngày. tiếp tục build.</span>`, delay: 2300 },
+      { html: `<span class="t-ok">✓</span> day-02 shipped · hand portal + filters`, delay: 350 },
+      { html: `<span class="t-ok">✓</span> day-03 shipped · hand jump (pinch)`, delay: 700 },
+      { html: `<span class="t-dim"># demos on TikTok @techspherexai</span>`, delay: 1100 },
+      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "day 04 → keep shipping"`, delay: 1500 },
+      { html: `<span class="t-dim">… còn 57 ngày. tiếp tục build.</span>`, delay: 1900 },
     ],
   },
   en: {
     brand: "60 Days Challenge",
     brand_short: "60 Days",
+    nav_demos: "Demos",
     nav_projects: "Projects",
     nav_rules: "Rules",
     nav_structure: "Structure",
@@ -1245,8 +1369,14 @@ const I18N = {
     note_badge: "Rule",
     note_title: "1 project / day · commit before 23:59",
     note_body: 'Consistency over perfection. Every project lives under <span class="mono">src/day-XX-…</span>.',
+    cta_demos: "Watch demos",
     cta_browse: "Browse projects",
     cta_structure: "Repo structure",
+    demos_eyebrow: "Watch",
+    demos_title: "Demo videos",
+    demos_desc: "TikTok clips for each shipped day — open a card to watch.",
+    watch_tiktok: "Watch on TikTok",
+    open_video: "Watch video",
     stat_total: "challenge days",
     stat_done: "shipped",
     stat_wip: "in progress",
@@ -1291,12 +1421,11 @@ const I18N = {
     term_title: "day-log · mini-projects-challenge",
     term_lines: [
       { html: `<span class="t-ok">✓</span> day-01 shipped · runner-kit-3d`, delay: 0 },
-      { html: `<span class="t-warm">🎁</span> gift · portal-cam-jarvis (pre-built)`, delay: 350 },
-      { html: `<span class="t-prompt">$</span> <span class="t-cmd">python</span> src/day-02-hand-tracking-portal/main.py`, delay: 700 },
-      { html: `<span class="t-dim"># track 2 hands → square portal + filter</span>`, delay: 1100 },
-      { html: `<span class="t-warm">…</span> day-02 WIP · hand tracking portal`, delay: 1500 },
-      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "keep shipping"`, delay: 1900 },
-      { html: `<span class="t-dim">… 58 days left. keep building.</span>`, delay: 2300 },
+      { html: `<span class="t-ok">✓</span> day-02 shipped · hand portal + filters`, delay: 350 },
+      { html: `<span class="t-ok">✓</span> day-03 shipped · hand jump (pinch)`, delay: 700 },
+      { html: `<span class="t-dim"># demos on TikTok @techspherexai</span>`, delay: 1100 },
+      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "day 04 → keep shipping"`, delay: 1500 },
+      { html: `<span class="t-dim">… 57 days left. keep building.</span>`, delay: 1900 },
     ],
   },
 };
@@ -1315,19 +1444,35 @@ const PROJECTS = [
     tags: ["3d", "game", "kits", "runner"],
     path: "src/day-01-runner-kit-3d/",
     demo: "https://github.com/KhaiTrang1995/agentic-awesome-kits/tree/main/kits/software/runner-kit-3d",
+    video: "https://www.tiktok.com/@techspherexai/video/7666047252661652756",
   },
   {
     day: 2,
     slug: "day-02-hand-tracking-portal",
-    status: "wip",
+    status: "done",
     title: { vi: "Hand Tracking Portal", en: "Hand Tracking Portal" },
     summary: {
-      vi: "OpenCV + MediaPipe — ô vuông portal 2 tay, filter fill bên trong, đổi filter khi chụm tay.",
-      en: "OpenCV + MediaPipe — two-hand portal square, filter fill inside, cycle filter on close.",
+      vi: "AI computer vision — portal 2 tay, effect fill trong ô, dual-pinch đổi filter.",
+      en: "AI computer vision — two-hand portal, effects inside the square, dual-pinch to cycle filters.",
     },
     tags: ["python", "opencv", "mediapipe", "cv"],
     path: "src/day-02-hand-tracking-portal/",
     demo: null,
+    video: "https://www.tiktok.com/@techspherexai/video/7666427357254716692",
+  },
+  {
+    day: 3,
+    slug: "day-03-hand-jump",
+    status: "done",
+    title: { vi: "Hand Jump · Tuyết Phi", en: "Hand Jump · Snow Run" },
+    summary: {
+      vi: "Game nhảy Space + AI vision: chụm tay = nhảy, có khung xương (MediaPipe + Runner Kit).",
+      en: "Jump game (Space) + AI vision: pinch = jump, skeleton overlay (MediaPipe + Runner Kit).",
+    },
+    tags: ["javascript", "three.js", "mediapipe", "game", "hand"],
+    path: "src/day-03-hand-jump/",
+    demo: "src/day-03-hand-jump/game/index.html",
+    video: null,
   },
   // Bonus gifts — pre-built, không tính slot 60 ngày challenge
   {
@@ -1346,7 +1491,7 @@ const PROJECTS = [
 ];
 
 /* fill remaining days as pending placeholders for the 60-day board */
-for (let d = 3; d <= 60; d++) {
+for (let d = 4; d <= 60; d++) {
   const n = String(d).padStart(2, "0");
   PROJECTS.push({
     day: d,
@@ -1404,6 +1549,7 @@ function renderTree() {
 ├── <span class="d">src/</span>
 │   ├── <span class="d">day-01-runner-kit-3d/</span>
 │   ├── <span class="d">day-02-hand-tracking-portal/</span>
+│   ├── <span class="d">day-03-hand-jump/</span>
 │   └── <span class="c">${t("tree_c_more")}</span>
 ├── <span class="f">README.md</span>
 ├── <span class="f">LICENSE</span>
@@ -1429,6 +1575,7 @@ function applyI18n() {
     ? "60 Ngày · 60 Mini Projects"
     : "60 Days · 60 Mini Projects";
   renderTree();
+  renderDemos();
   renderProjects();
   updateStats();
   playTerminal();
@@ -1519,15 +1666,26 @@ function renderProjects() {
     const statusLabel = t(`status_${p.status}`);
     const cta =
       isGift && p.demo ? t("open_gift") :
+      p.video && !p.demo ? t("open_video") :
       p.demo ? t("open_demo") :
       p.status === "pending" ? t("coming") :
       t("view_src");
+    // Prefer video (TikTok) on catalog when no local demo playable
+    if (p.video && !p.demo) {
+      el.href = p.video;
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
+    }
     const shortSlug = isGift
       ? (p.slug.replace(/^gift-/, "") || "gift")
       : (p.slug.split("-").slice(2).join("-") || "—");
     const dayLabel = isGift
       ? `<b>GIFT</b> · ${shortSlug}`
       : `<b>DAY ${String(p.day).padStart(2, "0")}</b> · ${shortSlug}`;
+
+    const videoChip = p.video
+      ? `<span class="chip accent">TikTok</span>`
+      : "";
 
     el.innerHTML = `
       <div class="card-top">
@@ -1538,8 +1696,9 @@ function renderProjects() {
         <h3>${p.title[currentLang] || p.title.en}</h3>
         <p>${p.summary[currentLang] || p.summary.en}</p>
         <div class="chips">
-          ${(p.tags || []).slice(0, 4).map((tag, ti) =>
-            `<span class="chip${ti === 0 ? " accent" : ""}">#${tag}</span>`
+          ${videoChip}
+          ${(p.tags || []).slice(0, 3).map((tag, ti) =>
+            `<span class="chip${ti === 0 && !p.video ? " accent" : ""}">#${tag}</span>`
           ).join("")}
         </div>
         <div class="card-meta">
@@ -1549,6 +1708,51 @@ function renderProjects() {
       </div>
     `;
     grid.appendChild(el);
+  });
+}
+
+function renderDemos() {
+  const grid = document.getElementById("demoGrid");
+  if (!grid) return;
+  grid.innerHTML = "";
+
+  const demos = PROJECTS.filter((p) => p.video || (p.demo && p.status === "done" && p.day));
+  demos.forEach((p, i) => {
+    const isTikTok = Boolean(p.video);
+    const href = p.video || p.demo;
+    const a = document.createElement("a");
+    a.href = href;
+    a.className = "demo-card fade-up";
+    a.style.animationDelay = `${0.05 + i * 0.06}s`;
+    if (href.startsWith("http")) {
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
+
+    const title = p.title[currentLang] || p.title.en;
+    const summary = p.summary[currentLang] || p.summary.en;
+    const dayStr = p.day != null ? String(p.day).padStart(2, "0") : "—";
+    const cta = isTikTok ? t("watch_tiktok") : t("open_demo");
+    const badge = isTikTok ? "TikTok" : "Live";
+
+    a.innerHTML = `
+      <div class="demo-thumb">
+        <span class="badge-tt">${badge}</span>
+        <span class="play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </div>
+      <div class="demo-body">
+        <span class="day-tag">DAY ${dayStr}</span>
+        <h3>${title}</h3>
+        <p>${summary}</p>
+        <div class="cta-row">
+          <span>${cta} →</span>
+          <span class="muted">${isTikTok ? "@techspherexai" : "local"}</span>
+        </div>
+      </div>
+    `;
+    grid.appendChild(a);
   });
 }
 

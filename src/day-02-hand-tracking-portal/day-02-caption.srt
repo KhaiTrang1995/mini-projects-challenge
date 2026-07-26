@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:03,500
+Ngày 2: dùng AI computer vision để nhận diện hai tay,
+
+2
+00:00:03,500 --> 00:00:07,000
+tạo portal vuông và bóp ngón để đổi filter theo thời gian thực.

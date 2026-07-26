@@ -57,29 +57,6 @@ def effect_thermal(roi: np.ndarray) -> np.ndarray:
     return cv2.applyColorMap(gray, cv2.COLORMAP_INFERNO)
 
 
-def effect_glitch(roi: np.ndarray) -> np.ndarray:
-    height, width = roi.shape[:2]
-    out = roi.copy()
-    blue, green, red = cv2.split(out)
-    rng = np.random.default_rng((height * 31 + width) % 10_000)
-    slice_count = max(4, height // 40)
-    y_splits = np.linspace(0, height, slice_count + 1, dtype=int)
-    for i in range(slice_count):
-        y0, y1 = y_splits[i], y_splits[i + 1]
-        if y1 <= y0:
-            continue
-        shift = int(rng.integers(-width // 12, width // 12 + 1))
-        red[y0:y1] = np.roll(red[y0:y1], shift, axis=1)
-        blue[y0:y1] = np.roll(blue[y0:y1], -shift // 2, axis=1)
-    out = cv2.merge([blue, green, red])
-    band = height // 3
-    y = (height // 2 + (width % 17)) % max(1, height - band)
-    out[y : y + band // 6] = (
-        out[y : y + band // 6].astype(np.float32) * 1.25
-    ).clip(0, 255).astype(np.uint8)
-    return out
-
-
 def effect_kaleidoscope(roi: np.ndarray) -> np.ndarray:
     height, width = roi.shape[:2]
     half_h, half_w = height // 2, width // 2
@@ -113,30 +90,6 @@ def effect_pixelate(roi: np.ndarray) -> np.ndarray:
     return cv2.resize(small, (width, height), interpolation=cv2.INTER_NEAREST)
 
 
-def effect_rgb_shift(roi: np.ndarray) -> np.ndarray:
-    shift = max(4, roi.shape[1] // 80)
-    blue, green, red = cv2.split(roi)
-    red = np.roll(red, -shift, axis=1)
-    blue = np.roll(blue, shift, axis=1)
-    out = cv2.merge([blue, green, red])
-    out[::3, :] = (out[::3, :].astype(np.float32) * 0.78).astype(np.uint8)
-    return out
-
-
-def effect_oil_paint(roi: np.ndarray) -> np.ndarray:
-    height, width = roi.shape[:2]
-    small = cv2.resize(
-        roi,
-        (max(1, width // 2), max(1, height // 2)),
-        interpolation=cv2.INTER_AREA,
-    )
-    paint = cv2.edgePreservingFilter(small, flags=1, sigma_s=40, sigma_r=0.35)
-    paint = cv2.resize(paint, (width, height), interpolation=cv2.INTER_LINEAR)
-    levels = 8
-    paint = (paint // (256 // levels)) * (256 // levels)
-    return paint.astype(np.uint8)
-
-
 def effect_turbo(roi: np.ndarray) -> np.ndarray:
     gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY)
     return cv2.applyColorMap(gray, cv2.COLORMAP_TURBO)
@@ -165,12 +118,9 @@ EFFECT_PIPELINE = [
     effect_cyberpunk,
     effect_cartoon,
     effect_thermal,
-    effect_glitch,
     effect_kaleidoscope,
     effect_matrix,
     effect_pixelate,
-    effect_rgb_shift,
-    effect_oil_paint,
     effect_turbo,
     effect_poster,
     effect_invert_pop,
@@ -181,12 +131,9 @@ EFFECT_LABELS = [
     "cyberpunk",
     "cartoon",
     "thermal",
-    "glitch",
     "kaleidoscope",
     "matrix",
     "pixelate",
-    "rgb-shift",
-    "oil-paint",
     "turbo",
     "poster",
     "invert-pop",

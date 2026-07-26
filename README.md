@@ -1,22 +1,37 @@
 # 🦴 60 Days · 60 Mini Projects Challenge
 
-> *"Turning recovery time into building time."*
+> *"Turning recovery time into building time."*  
+> *"Biến thời gian hồi phục thành thời gian build."*
 
-Gãy chân, bó bột 60 ngày — thay vì chờ, mỗi ngày ship **một mini-project**.
-
-**Landing:** mở [`index.html`](./index.html) (theme light/dark, VI/EN, catalog theo ngày).
+| 🇻🇳 Tiếng Việt | 🇬🇧 English |
+| --- | --- |
+| Gãy chân, bó bột **60 ngày** — mỗi ngày ship **một mini-project**. | Broken leg, **60 days** in a cast — ship **one mini-project** every day. |
+| Landing: [`index.html`](./index.html) (light/dark, VI/EN). | Landing: [`index.html`](./index.html) (light/dark, VI/EN). |
 
 ---
 
-## Progress Tracker
+## Demo videos · Video demo
 
-| Day | Project | Tech | Status | Code |
-| :---: | :--- | :--- | :---: | :---: |
-| 01 | Runner Kit 3D | 3D / agent kits | 🟢 Done | [Release](https://github.com/KhaiTrang1995/agentic-awesome-kits/tree/main/kits/software/runner-kit-3d) · [Note](./src/day-01-runner-kit-3d) |
-| 02 | Hand Tracking Portal | Python, OpenCV, MediaPipe | 🟡 WIP | [View](./src/day-02-hand-tracking-portal) |
-| 03…60 | — | — | 🔴 Pending | — |
+| Day | Project | Demo |
+| :---: | :--- | :--- |
+| 01 | Runner Kit 3D | [TikTok](https://www.tiktok.com/@techspherexai/video/7666047252661652756) |
+| 02 | Hand Tracking Portal | [TikTok](https://www.tiktok.com/@techspherexai/video/7666427357254716692) |
+| 03 | Hand Jump · Tuyết Phi | [Play in browser](./src/day-03-hand-jump/game/) |
 
-### 🎁 Gifts (không tính day-slot)
+Also listed on the landing page → **#demos**.
+
+---
+
+## Progress Tracker · Theo dõi tiến độ
+
+| Day | Project | Tech | Status | Code / Demo |
+| :---: | :--- | :--- | :---: | :--- |
+| 01 | Runner Kit 3D | 3D / agent kits | 🟢 Done | [Release](https://github.com/KhaiTrang1995/agentic-awesome-kits/tree/main/kits/software/runner-kit-3d) · [TikTok](https://www.tiktok.com/@techspherexai/video/7666047252661652756) |
+| 02 | Hand Tracking Portal | Python, OpenCV, MediaPipe | 🟢 Done | [Code](./src/day-02-hand-tracking-portal) · [TikTok](https://www.tiktok.com/@techspherexai/video/7666427357254716692) |
+| 03 | Hand Jump · Tuyết Phi | JS, Three.js, MediaPipe | 🟢 Done | [Play](./src/day-03-hand-jump/game/) |
+| 04…60 | — | — | 🔴 Pending | — |
+
+### 🎁 Gifts · Quà tặng (không tính day-slot / not a day slot)
 
 | Gift | Tech | Code |
 | :--- | :--- | :---: |
@@ -24,59 +39,66 @@ Gãy chân, bó bột 60 ngày — thay vì chờ, mỗi ngày ship **một mini
 
 ---
 
-## Ground Rules
+## Ground Rules · Luật chơi
 
-* **1 project / day** — mini-project, tool, hoặc module chạy được.
-* **Daily commit** — push trước 23:59.
-* **Keep moving** — consistency & tốc độ hơn polish.
-* **Gifts** — code sẵn / bonus nằm trong `gifts/`, không chiếm `day-XX`.
+| # | 🇻🇳 | 🇬🇧 |
+| --- | --- | --- |
+| 01 | **1 project / ngày** — mini-project chạy được | **1 project / day** — a working mini-project |
+| 02 | **Commit hằng ngày** — push trước 23:59 | **Daily commit** — push before 23:59 |
+| 03 | **Tiến lên** — consistency & tốc độ hơn polish | **Keep moving** — consistency over polish |
+| 04 | **Gifts** trong `gifts/` — không chiếm `day-XX` | **Gifts** under `gifts/` — not day slots |
 
 ---
 
-## Project Structure
+## Project Structure · Cấu trúc
 
 ```text
 mini-projects-challenge/
-├── index.html                 # Challenge landing UI
-├── docs/
-│   └── examples/              # Design reference only
-├── gifts/                     # Pre-built gifts (not day slots)
+├── index.html                 # landing (VI/EN)
+├── docs/examples/             # design refs only
+├── gifts/                     # pre-built gifts
 │   └── portal-cam-jarvis/
 ├── src/
 │   ├── day-01-runner-kit-3d/
 │   ├── day-02-hand-tracking-portal/
-│   └── …                      # day-03 → day-60
-├── .gitignore                 # untrack/* ignored (local kits only)
+│   ├── day-03-hand-jump/
+│   └── …                      # day-04 → day-60
+├── .gitignore
 ├── LICENSE
 └── README.md
 ```
 
-### Naming
-
-Mỗi ngày challenge:
+### Naming · Đặt tên
 
 ```text
-src/day-XX-short-slug/
-```
-
-Quà tặng:
-
-```text
-gifts/<gift-slug>/
+src/day-XX-short-slug/     # challenge days
+gifts/<gift-slug>/         # gifts
 ```
 
 ### Local only (`untrack/`)
 
-Thư mục `untrack/` chứa **kit / skill cá nhân** dùng khi code với agent — **không** commit, **không** push (đã có trong `.gitignore`).
+| 🇻🇳 | 🇬🇧 |
+| --- | --- |
+| Kit / skill cá nhân — **không** commit, **không** push (đã `.gitignore`). | Personal kits/skills — **do not** commit or push (in `.gitignore`). |
 
 ---
 
-## Quick start (landing)
+## Quick start · Chạy nhanh
 
 ```bash
-# từ root repo
+# from repo root
 npx --yes serve -l 5500 .
 # → http://localhost:5500
 ```
 
-Gift demo: http://localhost:5500/gifts/portal-cam-jarvis/
+| Link | URL |
+| --- | --- |
+| Landing | http://localhost:5500/ |
+| Day 03 game | http://localhost:5500/src/day-03-hand-jump/game/ |
+| Gift JARVIS | http://localhost:5500/gifts/portal-cam-jarvis/ |
+
+---
+
+## Social
+
+- TikTok: [@techspherexai](https://www.tiktok.com/@techspherexai)

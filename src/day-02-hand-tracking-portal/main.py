@@ -1,5 +1,5 @@
 """
-Day 02 — Hand Tracking Portal
+Day 02 Hand Tracking Portal
 
 Two hands form a square (index + thumb tips).
 Active effect paints inside the quad.
