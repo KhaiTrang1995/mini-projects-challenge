@@ -1,0 +1,31 @@
+﻿1
+00:00:00,000 --> 00:00:01,800
+Ngày 3:
+
+2
+00:00:01,800 --> 00:00:04,500
+Chỉ với camera và AI Vision,
+
+3
+00:00:04,500 --> 00:00:07,200
+bạn có thể điều khiển trò chơi
+bằng cử chỉ bàn tay,
+
+4
+00:00:07,200 --> 00:00:09,800
+mà không cần chạm vào chuột hay bàn phím.
+
+5
+00:00:09,800 --> 00:00:12,500
+Đây là một ứng dụng thực tế
+của Computer Vision,
+
+6
+00:00:12,500 --> 00:00:15,300
+biến chuyển động tự nhiên của bạn
+thành các thao tác điều khiển trong game,
+
+7
+00:00:15,300 --> 00:00:17,500
+với độ phản hồi nhanh và trực quan.
+
