@@ -1254,7 +1254,7 @@
         <div class="sec-head fade-up">
           <div class="eyebrow" style="margin-bottom: 0.75rem;" data-i18n="projects_eyebrow">Catalog</div>
           <h2 data-i18n="projects_title">Mini projects</h2>
-          <p data-i18n="projects_desc">Mỗi thẻ là một ngày — mở demo khi sẵn sàng, hoặc xem source trên GitHub.</p>
+          <p data-i18n="projects_desc">Mỗi thẻ là một ngày — bấm vào để xem source trên GitHub. Demo và clip nằm ở mục phía trên.</p>
         </div>
 
         <div class="filter-row fade-up" style="animation-delay: 0.08s;">
@@ -1414,7 +1414,7 @@ const I18N = {
     stat_left: "còn lại",
     projects_eyebrow: "Danh mục",
     projects_title: "Mini projects",
-    projects_desc: "Mỗi thẻ là một ngày — mở demo khi sẵn sàng, hoặc xem source trên GitHub.",
+    projects_desc: "Mỗi thẻ là một ngày — bấm vào để xem source trên GitHub. Demo và clip nằm ở mục phía trên.",
     search_ph: "Tìm project, tech, keyword…",
     filter_all: "Tất cả",
     filter_done: "Xong",
@@ -1500,7 +1500,7 @@ const I18N = {
     stat_left: "remaining",
     projects_eyebrow: "Catalog",
     projects_title: "Mini projects",
-    projects_desc: "Each card is a day — open the demo when ready, or view source on GitHub.",
+    projects_desc: "Each card is a day — click through to the source on GitHub. Demos and clips are in the section above.",
     search_ph: "Search projects, tech, keywords…",
     filter_all: "All",
     filter_done: "Done",
@@ -1765,6 +1765,15 @@ function projectHaystack(p) {
   ].join(" ").toLowerCase();
 }
 
+const REPO_URL = "https://github.com/KhaiTrang1995/mini-projects-challenge";
+
+/* "src/day-04-ocr-scandoc/" -> .../tree/main/src/day-04-ocr-scandoc
+   Đường dẫn cục bộ không dùng làm link được: GitHub Pages không liệt kê thư mục. */
+function sourceUrl(p) {
+  const rel = String(p.path || "").replace(/^\/+|\/+$/g, "");
+  return rel ? `${REPO_URL}/tree/main/${rel}` : REPO_URL;
+}
+
 function renderProjects() {
   const q = (document.getElementById("projectSearch").value || "").toLowerCase().trim();
   const grid = document.getElementById("projectGrid");
@@ -1792,7 +1801,9 @@ function renderProjects() {
   list.forEach((p, i) => {
     const isPending = p.status === "pending";
     const isGift = p.status === "gift";
-    const href = p.demo || (p.status !== "pending" ? p.path : null);
+    // Thẻ của ngày challenge luôn trỏ về source trên GitHub; demo/clip nằm ở
+    // mục Demos phía trên. Riêng gift giữ link demo vì mục Demos không liệt kê nó.
+    const href = isPending ? null : (isGift && p.demo ? p.demo : sourceUrl(p));
     const el = document.createElement(href ? "a" : "div");
     if (href) {
       el.href = href;
@@ -1811,17 +1822,9 @@ function renderProjects() {
 
     const statusLabel = t(`status_${p.status}`);
     const cta =
+      isPending ? t("coming") :
       isGift && p.demo ? t("open_gift") :
-      p.video && !p.demo ? t("open_video") :
-      p.demo ? t("open_demo") :
-      p.status === "pending" ? t("coming") :
       t("view_src");
-    // Prefer video (TikTok) on catalog when no local demo playable
-    if (p.video && !p.demo) {
-      el.href = p.video;
-      el.target = "_blank";
-      el.rel = "noopener noreferrer";
-    }
     const shortSlug = isGift
       ? (p.slug.replace(/^gift-/, "") || "gift")
       : (p.slug.split("-").slice(2).join("-") || "—");
