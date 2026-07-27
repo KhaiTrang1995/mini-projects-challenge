@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+docs/
+output/
+*.md
+!README.md
+.venv/
+venv/
+app.py
+theme.py
+scan_anim.py
+requirements.txt

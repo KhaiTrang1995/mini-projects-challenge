@@ -604,6 +604,68 @@
     color: var(--text-muted);
     font-size: 0.98rem;
   }
+  .arch-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  }
+  .arch-card {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-elevated);
+    border: 2px solid var(--line);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .arch-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .arch-card.wide { grid-column: 1 / -1; }
+  /* sơ đồ xuất ra ở theme sáng — giữ nền giấy trắng ở cả 2 theme cho dễ đọc */
+  .arch-paper {
+    display: block;
+    background: #ffffff;
+    padding: 1rem;
+    max-height: 34rem;
+    overflow: auto;
+    text-decoration: none;
+  }
+  .arch-paper img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .arch-card figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+    padding: 0.8rem 1rem;
+    border-top: 2px solid var(--line);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .arch-card figcaption b {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .arch-note {
+    margin-top: 1.1rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+  .arch-note code {
+    font-family: var(--mono);
+    font-size: 0.85em;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.1rem 0.35rem;
+  }
   .filter-row {
     display: flex;
     flex-wrap: wrap;
@@ -1096,6 +1158,7 @@
       <nav class="topnav" aria-label="Primary">
         <a href="#demos" data-i18n="nav_demos">Demos</a>
         <a href="#projects" data-i18n="nav_projects">Projects</a>
+        <a href="#architecture" data-i18n="nav_arch">Architecture</a>
         <a href="#rules" data-i18n="nav_rules">Rules</a>
         <a href="#structure" data-i18n="nav_structure">Structure</a>
       </nav>
@@ -1220,6 +1283,46 @@
         <div class="project-grid" id="projectGrid"></div>
       </section>
 
+      <section id="architecture">
+        <div class="sec-head fade-up">
+          <div class="eyebrow" style="margin-bottom: 0.75rem;" data-i18n="arch_eyebrow">Under the hood</div>
+          <h2 data-i18n="arch_title">Kiến trúc xử lý</h2>
+          <p data-i18n="arch_desc">Sơ đồ của Day 04 — ScanDoc: cách UI, luồng nền và lõi OCR chia việc cho nhau.</p>
+        </div>
+
+        <div class="arch-grid">
+          <figure class="arch-card wide fade-up">
+            <a class="arch-paper" href="src/day-04-ocr-scandoc/docs/diagrams/architecture-scandoc.svg" target="_blank" rel="noopener">
+              <img src="src/day-04-ocr-scandoc/docs/diagrams/architecture-scandoc.svg" alt="ScanDoc architecture" loading="lazy">
+            </a>
+            <figcaption><b data-i18n="arch_c1_t">Kiến trúc tổng thể</b><span data-i18n="arch_c1_d">UI ↔ queue ↔ luồng nền ↔ lõi OCR</span></figcaption>
+          </figure>
+
+          <figure class="arch-card fade-up" style="animation-delay: 0.06s;">
+            <a class="arch-paper" href="src/day-04-ocr-scandoc/docs/diagrams/flowchart-ocr-pipeline.svg" target="_blank" rel="noopener">
+              <img src="src/day-04-ocr-scandoc/docs/diagrams/flowchart-ocr-pipeline.svg" alt="OCR pipeline" loading="lazy">
+            </a>
+            <figcaption><b data-i18n="arch_c2_t">Pipeline OCR</b><span data-i18n="arch_c2_d">tiền xử lý → quét đa hướng → gộp box</span></figcaption>
+          </figure>
+
+          <figure class="arch-card fade-up" style="animation-delay: 0.12s;">
+            <a class="arch-paper" href="src/day-04-ocr-scandoc/docs/diagrams/flowchart-export-pipeline.svg" target="_blank" rel="noopener">
+              <img src="src/day-04-ocr-scandoc/docs/diagrams/flowchart-export-pipeline.svg" alt="Export pipeline" loading="lazy">
+            </a>
+            <figcaption><b data-i18n="arch_c3_t">Pipeline xuất</b><span data-i18n="arch_c3_d">dựng lại bố cục → .md / HTML A4 → PDF</span></figcaption>
+          </figure>
+
+          <figure class="arch-card wide fade-up" style="animation-delay: 0.18s;">
+            <a class="arch-paper" href="src/day-04-ocr-scandoc/docs/diagrams/sequence-scan-flow.svg" target="_blank" rel="noopener">
+              <img src="src/day-04-ocr-scandoc/docs/diagrams/sequence-scan-flow.svg" alt="Scan sequence" loading="lazy">
+            </a>
+            <figcaption><b data-i18n="arch_c4_t">Một lần quét</b><span data-i18n="arch_c4_d">UI không bị chặn trong lúc OCR chạy</span></figcaption>
+          </figure>
+        </div>
+
+        <p class="arch-note" data-i18n-html="arch_note">Nguồn <code>.drawio</code> nằm cạnh mỗi SVG trong <code>src/day-04-ocr-scandoc/docs/diagrams/</code>.</p>
+      </section>
+
       <section id="rules">
         <div class="sec-head">
           <div class="eyebrow" style="margin-bottom: 0.75rem;" data-i18n="rules_eyebrow">Ground rules</div>
@@ -1322,6 +1425,19 @@ const I18N = {
     open_gift: "Mở quà",
     empty_title: "Không có project khớp",
     empty_body: "Thử keyword khác hoặc chọn Tất cả.",
+    nav_arch: "Kiến trúc",
+    arch_eyebrow: "Bên trong",
+    arch_title: "Kiến trúc xử lý",
+    arch_desc: "Sơ đồ của Day 04 — ScanDoc: UI, luồng nền và lõi OCR chia việc cho nhau thế nào. Bấm vào sơ đồ để mở bản đầy đủ.",
+    arch_c1_t: "Kiến trúc tổng thể",
+    arch_c1_d: "UI ↔ queue ↔ luồng nền ↔ lõi OCR",
+    arch_c2_t: "Pipeline OCR",
+    arch_c2_d: "tiền xử lý → quét đa hướng → gộp box",
+    arch_c3_t: "Pipeline xuất",
+    arch_c3_d: "dựng lại bố cục → .md / HTML A4 → PDF",
+    arch_c4_t: "Một lần quét",
+    arch_c4_d: "UI không bị chặn trong lúc OCR chạy",
+    arch_note: "Nguồn <code>.drawio</code> nằm cạnh mỗi SVG trong <code>src/day-04-ocr-scandoc/docs/diagrams/</code> — mở bằng draw.io để sửa.",
     rules_eyebrow: "Luật chơi",
     rules_title: "Ba nguyên tắc",
     rules_desc: "Giữ nhịp — không cần hoàn hảo mỗi ngày, chỉ cần ship.",
@@ -1336,7 +1452,7 @@ const I18N = {
     struct_body: 'Mọi mini-project nằm trong <span class="mono">src/day-XX-slug/</span>. Kit cá nhân và tooling agent nằm ngoài repo (không ship).',
     tree_c_landing: "# landing này",
     tree_c_examples: "# design refs",
-    tree_c_more: "… day-04 → day-60",
+    tree_c_more: "… day-05 → day-60",
     tree_c_ignore: "# untrack/* bị ignore",
     status_done: "xong",
     status_wip: "đang làm",
@@ -1351,9 +1467,10 @@ const I18N = {
       { html: `<span class="t-ok">✓</span> day-01 shipped · runner-kit-3d`, delay: 0 },
       { html: `<span class="t-ok">✓</span> day-02 shipped · hand portal + filters`, delay: 350 },
       { html: `<span class="t-ok">✓</span> day-03 shipped · hand jump (pinch)`, delay: 700 },
-      { html: `<span class="t-dim"># demos on TikTok @techspherexai</span>`, delay: 1100 },
-      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "day 04 → keep shipping"`, delay: 1500 },
-      { html: `<span class="t-dim">… còn 57 ngày. tiếp tục build.</span>`, delay: 1900 },
+      { html: `<span class="t-ok">✓</span> day-04 shipped · scandoc ocr (3 modes)`, delay: 1050 },
+      { html: `<span class="t-dim"># demos on TikTok @techspherexai</span>`, delay: 1400 },
+      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "day 05 → keep shipping"`, delay: 1750 },
+      { html: `<span class="t-dim">… còn 56 ngày. tiếp tục build.</span>`, delay: 2100 },
     ],
   },
   en: {
@@ -1394,6 +1511,19 @@ const I18N = {
     open_gift: "Open gift",
     empty_title: "No projects match",
     empty_body: "Try another keyword or switch to All.",
+    nav_arch: "Architecture",
+    arch_eyebrow: "Under the hood",
+    arch_title: "Processing architecture",
+    arch_desc: "Diagrams for Day 04 — ScanDoc: how the UI, the worker threads and the OCR core split the work. Click a diagram to open it full size.",
+    arch_c1_t: "System architecture",
+    arch_c1_d: "UI ↔ queue ↔ worker threads ↔ OCR core",
+    arch_c2_t: "OCR pipeline",
+    arch_c2_d: "pre-processing → multi-angle scan → box merge",
+    arch_c3_t: "Export pipeline",
+    arch_c3_d: "layout rebuild → .md / A4 HTML → PDF",
+    arch_c4_t: "One scan run",
+    arch_c4_d: "the UI never blocks while OCR runs",
+    arch_note: "The <code>.drawio</code> sources sit next to each SVG in <code>src/day-04-ocr-scandoc/docs/diagrams/</code> — open them in draw.io to edit.",
     rules_eyebrow: "Ground rules",
     rules_title: "Rules of the challenge",
     rules_desc: "Keep the cadence — ship daily, polish later.",
@@ -1408,7 +1538,7 @@ const I18N = {
     struct_body: 'Every mini-project lives in <span class="mono">src/day-XX-slug/</span>. Personal agent kits stay out of the repo.',
     tree_c_landing: "# this landing",
     tree_c_examples: "# design refs",
-    tree_c_more: "… day-04 → day-60",
+    tree_c_more: "… day-05 → day-60",
     tree_c_ignore: "# untrack/* ignored",
     status_done: "done",
     status_wip: "wip",
@@ -1423,9 +1553,10 @@ const I18N = {
       { html: `<span class="t-ok">✓</span> day-01 shipped · runner-kit-3d`, delay: 0 },
       { html: `<span class="t-ok">✓</span> day-02 shipped · hand portal + filters`, delay: 350 },
       { html: `<span class="t-ok">✓</span> day-03 shipped · hand jump (pinch)`, delay: 700 },
-      { html: `<span class="t-dim"># demos on TikTok @techspherexai</span>`, delay: 1100 },
-      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "day 04 → keep shipping"`, delay: 1500 },
-      { html: `<span class="t-dim">… 57 days left. keep building.</span>`, delay: 1900 },
+      { html: `<span class="t-ok">✓</span> day-04 shipped · scandoc ocr (3 modes)`, delay: 1050 },
+      { html: `<span class="t-dim"># demos on TikTok @techspherexai</span>`, delay: 1400 },
+      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "day 05 → keep shipping"`, delay: 1750 },
+      { html: `<span class="t-dim">… 56 days left. keep building.</span>`, delay: 2100 },
     ],
   },
 };
@@ -1474,6 +1605,20 @@ const PROJECTS = [
     demo: "src/day-03-hand-jump/game/index.html",
     video: null,
   },
+  {
+    day: 4,
+    slug: "day-04-ocr-scandoc",
+    status: "done",
+    title: { vi: "ScanDoc · OCR quét tài liệu", en: "ScanDoc · Document OCR" },
+    summary: {
+      vi: "OCR offline 3 chế độ (văn bản / công thức toán → LaTeX / bản vẽ quét đa hướng), hiệu ứng quét, xuất .md và HTML khổ A4.",
+      en: "Offline OCR in 3 modes (text / math → LaTeX / drawings with multi-angle scan), scanner sweep effect, exports to .md and A4 HTML.",
+    },
+    tags: ["python", "ocr", "rapidocr", "customtkinter", "cv"],
+    path: "src/day-04-ocr-scandoc/",
+    demo: null,
+    video: null,
+  },
   // Bonus gifts — pre-built, không tính slot 60 ngày challenge
   {
     day: null,
@@ -1491,7 +1636,7 @@ const PROJECTS = [
 ];
 
 /* fill remaining days as pending placeholders for the 60-day board */
-for (let d = 4; d <= 60; d++) {
+for (let d = 5; d <= 60; d++) {
   const n = String(d).padStart(2, "0");
   PROJECTS.push({
     day: d,
@@ -1550,6 +1695,7 @@ function renderTree() {
 │   ├── <span class="d">day-01-runner-kit-3d/</span>
 │   ├── <span class="d">day-02-hand-tracking-portal/</span>
 │   ├── <span class="d">day-03-hand-jump/</span>
+│   ├── <span class="d">day-04-ocr-scandoc/</span>
 │   └── <span class="c">${t("tree_c_more")}</span>
 ├── <span class="f">README.md</span>
 ├── <span class="f">LICENSE</span>

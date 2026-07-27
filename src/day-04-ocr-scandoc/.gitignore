@@ -1,0 +1,6 @@
+# Thư mục mount cho Docker (docker-compose.yml) — dữ liệu vào/ra của người dùng
+in/
+out/
+
+# Thư mục xuất mặc định khi không tìm thấy untrack/output ở gốc repo
+output/

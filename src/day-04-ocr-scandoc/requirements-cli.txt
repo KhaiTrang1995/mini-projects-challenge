@@ -1,0 +1,14 @@
+# Phụ thuộc cho bản dòng lệnh / Docker — KHÔNG có customtkinter.
+# opencv-python-headless thay cho opencv-python: bỏ phần GUI nên nhẹ hơn nhiều
+# và không cần libGL trong container.
+
+numpy>=1.24.0
+pillow>=10.0.0
+opencv-python-headless>=4.8.0
+rapidocr>=3.0.0
+onnxruntime>=1.16.0
+pymupdf>=1.24.0          # đọc file PDF
+
+# --- tuỳ chọn, bỏ comment nếu cần chế độ "math" ---
+# rapid_latex_ocr        # công thức toán -> LaTeX
+# rapid-layout           # tự dò vùng công thức trong trang

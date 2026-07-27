@@ -1,0 +1,21 @@
+# --- bắt buộc ---
+customtkinter>=5.2.0
+pillow>=10.0.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+rapidocr>=2.0.0          # nếu lỗi, dùng: rapidocr-onnxruntime
+onnxruntime>=1.16.0
+pymupdf>=1.24.0          # đọc file PDF
+
+# --- tuỳ chọn: cài riêng khi cần, ĐỪNG bỏ comment ở đây ---
+#
+# Chế độ "Tài liệu toán" cần rapid_latex_ocr, nhưng gói này chưa có bản cho
+# Python 3.13/3.14. Để nó trong file này thì cả lệnh cài sẽ hỏng với thông báo
+# "No matching distribution found" — kể cả khi bạn không dùng chế độ toán.
+# Cài tay khi thật sự cần (và trên Python ≤ 3.12):
+#
+#   python -m pip install rapid_latex_ocr    # công thức toán -> LaTeX
+#   python -m pip install rapid-layout       # tự dò vùng công thức trong trang
+#
+# Thiếu hai gói này app vẫn chạy bình thường, chỉ là chế độ toán chỉ đánh dấu
+# được vùng công thức chứ không dịch sang LaTeX.

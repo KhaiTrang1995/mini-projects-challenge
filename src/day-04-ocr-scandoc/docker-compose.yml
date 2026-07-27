@@ -1,0 +1,21 @@
+# ScanDoc — OCR tài liệu trong container, không dính gì tới Python trên máy thật.
+#
+#   docker compose build
+#   # bỏ ảnh/PDF vào ./in  rồi:
+#   docker compose run --rm scandoc
+#
+# Đổi tuỳ chọn thì truyền thẳng tham số CLI (ghi đè `command`):
+#   docker compose run --rm scandoc /data/in -o /data/out --mode drawing --multi-angle
+#   docker compose run --rm scandoc /data/in -o /data/out -f md html txt json
+#   docker compose run --rm scandoc --help
+
+services:
+  scandoc:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: scandoc:latest
+    volumes:
+      - ./in:/data/in:ro     # bỏ ảnh / PDF cần OCR vào đây
+      - ./out:/data/out      # kết quả .md / .html hiện ra ở đây
+    # mặc định lấy từ CMD trong Dockerfile: /data/in -o /data/out

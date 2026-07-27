@@ -29,7 +29,8 @@ Also listed on the landing page → **#demos**.
 | 01 | Runner Kit 3D | 3D / agent kits | 🟢 Done | [Release](https://github.com/KhaiTrang1995/agentic-awesome-kits/tree/main/kits/software/runner-kit-3d) · [TikTok](https://www.tiktok.com/@techspherexai/video/7666047252661652756) |
 | 02 | Hand Tracking Portal | Python, OpenCV, MediaPipe | 🟢 Done | [Code](./src/day-02-hand-tracking-portal) · [TikTok](https://www.tiktok.com/@techspherexai/video/7666427357254716692) |
 | 03 | Hand Jump · Tuyết Phi | JS, Three.js, MediaPipe | 🟢 Done | [Play](./src/day-03-hand-jump/game/) |
-| 04…60 | — | — | 🔴 Pending | — |
+| 04 | ScanDoc · OCR quét tài liệu | Python, RapidOCR, CustomTkinter | 🟢 Done | [Code](./src/day-04-ocr-scandoc) |
+| 05…60 | — | — | 🔴 Pending | — |
 
 ### 🎁 Gifts · Quà tặng (không tính day-slot / not a day slot)
 
@@ -62,7 +63,8 @@ mini-projects-challenge/
 │   ├── day-01-runner-kit-3d/
 │   ├── day-02-hand-tracking-portal/
 │   ├── day-03-hand-jump/
-│   └── …                      # day-04 → day-60
+│   ├── day-04-ocr-scandoc/
+│   └── …                      # day-05 → day-60
 ├── .gitignore
 ├── LICENSE
 └── README.md
