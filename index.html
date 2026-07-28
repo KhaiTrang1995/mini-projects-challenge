@@ -1452,7 +1452,7 @@ const I18N = {
     struct_body: 'Mọi mini-project nằm trong <span class="mono">src/day-XX-slug/</span>. Kit cá nhân và tooling agent nằm ngoài repo (không ship).',
     tree_c_landing: "# landing này",
     tree_c_examples: "# design refs",
-    tree_c_more: "… day-05 → day-60",
+    tree_c_more: "… day-06 → day-60",
     tree_c_ignore: "# untrack/* bị ignore",
     status_done: "xong",
     status_wip: "đang làm",
@@ -1468,9 +1468,10 @@ const I18N = {
       { html: `<span class="t-ok">✓</span> day-02 shipped · hand portal + filters`, delay: 350 },
       { html: `<span class="t-ok">✓</span> day-03 shipped · hand jump (pinch)`, delay: 700 },
       { html: `<span class="t-ok">✓</span> day-04 shipped · scandoc ocr (3 modes)`, delay: 1050 },
-      { html: `<span class="t-dim"># demos on TikTok @techspherexai</span>`, delay: 1400 },
-      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "day 05 → keep shipping"`, delay: 1750 },
-      { html: `<span class="t-dim">… còn 56 ngày. tiếp tục build.</span>`, delay: 2100 },
+      { html: `<span class="t-ok">✓</span> day-05 shipped · rag lab (naive rag)`, delay: 1400 },
+      { html: `<span class="t-dim"># demos on TikTok @techspherexai</span>`, delay: 1750 },
+      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "day 06 → keep shipping"`, delay: 2100 },
+      { html: `<span class="t-dim">… còn 55 ngày. tiếp tục build.</span>`, delay: 2450 },
     ],
   },
   en: {
@@ -1538,7 +1539,7 @@ const I18N = {
     struct_body: 'Every mini-project lives in <span class="mono">src/day-XX-slug/</span>. Personal agent kits stay out of the repo.',
     tree_c_landing: "# this landing",
     tree_c_examples: "# design refs",
-    tree_c_more: "… day-05 → day-60",
+    tree_c_more: "… day-06 → day-60",
     tree_c_ignore: "# untrack/* ignored",
     status_done: "done",
     status_wip: "wip",
@@ -1554,9 +1555,10 @@ const I18N = {
       { html: `<span class="t-ok">✓</span> day-02 shipped · hand portal + filters`, delay: 350 },
       { html: `<span class="t-ok">✓</span> day-03 shipped · hand jump (pinch)`, delay: 700 },
       { html: `<span class="t-ok">✓</span> day-04 shipped · scandoc ocr (3 modes)`, delay: 1050 },
-      { html: `<span class="t-dim"># demos on TikTok @techspherexai</span>`, delay: 1400 },
-      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "day 05 → keep shipping"`, delay: 1750 },
-      { html: `<span class="t-dim">… 56 days left. keep building.</span>`, delay: 2100 },
+      { html: `<span class="t-ok">✓</span> day-05 shipped · rag lab (naive rag)`, delay: 1400 },
+      { html: `<span class="t-dim"># demos on TikTok @techspherexai</span>`, delay: 1750 },
+      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "day 06 → keep shipping"`, delay: 2100 },
+      { html: `<span class="t-dim">… 55 days left. keep building.</span>`, delay: 2450 },
     ],
   },
 };
@@ -1619,6 +1621,20 @@ const PROJECTS = [
     demo: null,
     video: null,
   },
+  {
+    day: 5,
+    slug: "day-05-rag-lab",
+    status: "done",
+    title: { vi: "RAG Lab · naive RAG để học", en: "RAG Lab · naive RAG, made visible" },
+    summary: {
+      vi: "Dựng đúng một pipeline naive RAG và cho nhìn thấy từng bước: chunk nào được chọn, điểm bao nhiêu, prompt cuối ra sao.",
+      en: "A bare naive-RAG pipeline with every step made visible: which chunks won, at what score, and exactly what prompt gets sent.",
+    },
+    tags: ["python", "rag", "embeddings", "numpy", "customtkinter"],
+    path: "src/day-05-rag-lab/",
+    demo: null,
+    video: null,
+  },
   // Bonus gifts — pre-built, không tính slot 60 ngày challenge
   {
     day: null,
@@ -1636,7 +1652,7 @@ const PROJECTS = [
 ];
 
 /* fill remaining days as pending placeholders for the 60-day board */
-for (let d = 5; d <= 60; d++) {
+for (let d = 6; d <= 60; d++) {
   const n = String(d).padStart(2, "0");
   PROJECTS.push({
     day: d,
@@ -1696,6 +1712,7 @@ function renderTree() {
 │   ├── <span class="d">day-02-hand-tracking-portal/</span>
 │   ├── <span class="d">day-03-hand-jump/</span>
 │   ├── <span class="d">day-04-ocr-scandoc/</span>
+│   ├── <span class="d">day-05-rag-lab/</span>
 │   └── <span class="c">${t("tree_c_more")}</span>
 ├── <span class="f">README.md</span>
 ├── <span class="f">LICENSE</span>

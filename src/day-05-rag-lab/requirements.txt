@@ -1,0 +1,18 @@
+# --- bắt buộc ---
+customtkinter>=5.2.0
+pillow>=10.0.0
+numpy>=1.24.0
+
+# --- tuỳ chọn: cài riêng khi cần, ĐỪNG bỏ comment ở đây ---
+#
+# Để plain line thì `pip install -r requirements.txt` kéo luôn cả nhóm này, mà
+# sentence-transformers lôi theo torch (vài GB) — đi ngược điểm mạnh của tool:
+# chạy đủ chức năng, offline, không tải model nào.
+#
+#   python -m pip install sentence-transformers   # embedding ngữ nghĩa (hiểu từ đồng nghĩa)
+#   python -m pip install -U google-genai         # bước GENERATE gọi Gemini (có mức miễn phí)
+#   python -m pip install anthropic               # bước GENERATE gọi Claude (trả phí)
+#   python -m pip install pymupdf                 # đọc tài liệu PDF
+#
+# Thiếu cả ba thì tool vẫn chạy đầy đủ: embedder TF-IDF + Hashing và chế độ
+# "Chỉ truy hồi" hoàn toàn cục bộ.

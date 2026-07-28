@@ -30,7 +30,8 @@ Also listed on the landing page → **#demos**.
 | 02 | Hand Tracking Portal | Python, OpenCV, MediaPipe | 🟢 Done | [Code](./src/day-02-hand-tracking-portal) · [TikTok](https://www.tiktok.com/@techspherexai/video/7666427357254716692) |
 | 03 | Hand Jump · Tuyết Phi | JS, Three.js, MediaPipe | 🟢 Done | [Play](./src/day-03-hand-jump/game/) |
 | 04 | ScanDoc · OCR quét tài liệu | Python, RapidOCR, CustomTkinter | 🟢 Done | [Code](./src/day-04-ocr-scandoc) |
-| 05…60 | — | — | 🔴 Pending | — |
+| 05 | RAG Lab · naive RAG để học | Python, NumPy, CustomTkinter | 🟢 Done | [Code](./src/day-05-rag-lab) |
+| 06…60 | — | — | 🔴 Pending | — |
 
 ### 🎁 Gifts · Quà tặng (không tính day-slot / not a day slot)
 
@@ -64,7 +65,8 @@ mini-projects-challenge/
 │   ├── day-02-hand-tracking-portal/
 │   ├── day-03-hand-jump/
 │   ├── day-04-ocr-scandoc/
-│   └── …                      # day-05 → day-60
+│   ├── day-05-rag-lab/
+│   └── …                      # day-06 → day-60
 ├── .gitignore
 ├── LICENSE
 └── README.md
