@@ -68,8 +68,84 @@ def _lines_of(page: core.PageResult) -> List[_Line]:
     return out
 
 
+_MD_HEADING = re.compile(r"^(#{1,6})\s+(.*)$")
+_MD_LIST = re.compile(r"^\s*(?:[-*+]|\d{1,2}[.)])\s+(.*)$")
+
+
+def blocks_from_markdown(md: str) -> List[Block]:
+    """
+    Markdown -> Block[]. Dùng cho engine VLM: nó trả sẵn markdown đã sắp xếp nên
+    không cần đoán lại bố cục, chỉ cần đưa về đúng cấu trúc để hai hàm xuất bên
+    dưới chạy y như với RapidOCR.
+    """
+    blocks: List[Block] = []
+    para: List[str] = []
+    items: List[str] = []
+    in_formula = False
+    formula: List[str] = []
+
+    def flush_para():
+        if para:
+            blocks.append(Block("para", " ".join(para)))
+            para.clear()
+
+    def flush_items():
+        if items:
+            blocks.append(Block("list", items=list(items)))
+            items.clear()
+
+    for raw in md.splitlines():
+        line = raw.rstrip()
+
+        if line.strip().startswith("$$"):
+            if in_formula:
+                blocks.append(Block("formula", "\n".join(formula).strip()))
+                formula.clear()
+                in_formula = False
+            else:
+                flush_para()
+                flush_items()
+                in_formula = True
+            continue
+        if in_formula:
+            formula.append(line)
+            continue
+
+        if not line.strip():
+            flush_para()
+            flush_items()
+            continue
+
+        m = _MD_HEADING.match(line)
+        if m:
+            flush_para()
+            flush_items()
+            level = 1 if len(m.group(1)) == 1 else 2
+            blocks.append(Block("heading", m.group(2).strip(), level=level))
+            continue
+
+        m = _MD_LIST.match(line)
+        if m:
+            flush_para()
+            items.append(m.group(1).strip())
+            continue
+
+        flush_items()
+        para.append(line.strip())
+
+    if in_formula and formula:
+        blocks.append(Block("formula", "\n".join(formula).strip()))
+    flush_para()
+    flush_items()
+    return blocks
+
+
 def build_blocks(page: core.PageResult) -> List[Block]:
     """Gom các dòng OCR thành khối tài liệu (tiêu đề / đoạn / danh sách / công thức)."""
+    # Engine VLM không có toạ độ nhưng đã trả markdown sẵn — dùng thẳng.
+    if not page.boxes and page.markdown:
+        return blocks_from_markdown(page.markdown)
+
     lines = _lines_of(page)
     if not lines:
         return []

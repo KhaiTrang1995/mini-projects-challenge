@@ -748,13 +748,12 @@
   }
 
   /* —— Project cards —— */
+  /* auto-fill thay cho 3 cột cứng: màn rộng tự xếp 4–5 thẻ một hàng nên mỗi
+     thẻ nhỏ lại, màn hẹp vẫn tự rớt xuống 2 rồi 1 cột. */
   .project-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.1rem;
-  }
-  @media (max-width: 980px) {
-    .project-grid { grid-template-columns: 1fr 1fr; }
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 0.85rem;
   }
   @media (max-width: 640px) {
     .project-grid { grid-template-columns: 1fr; }
@@ -795,13 +794,13 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    padding: 0.9rem 1.05rem;
+    padding: 0.65rem 0.85rem;
     background: var(--surface);
     border-bottom: 1px solid var(--line);
   }
   .card-top .day {
     font-family: var(--mono);
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     font-weight: 600;
     color: var(--text-muted);
   }
@@ -810,25 +809,25 @@
     font-weight: 700;
   }
   .card-body {
-    padding: 1.1rem 1.1rem 1.2rem;
+    padding: 0.85rem 0.9rem 0.95rem;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.55rem;
     flex: 1;
   }
   .card-body h3 {
-    font-size: 1.12rem;
+    font-size: 0.98rem;
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.28;
     transition: color 0.15s;
   }
   .project-card:not(.is-disabled):hover .card-body h3 {
     color: var(--warm);
   }
   .card-body p {
-    font-size: 0.88rem;
+    font-size: 0.8rem;
     color: var(--text-muted);
-    line-height: 1.55;
+    line-height: 1.5;
     flex: 1;
   }
   .chips {
@@ -838,9 +837,9 @@
   }
   .chip {
     font-family: var(--mono);
-    font-size: 0.68rem;
+    font-size: 0.63rem;
     font-weight: 500;
-    padding: 0.22rem 0.5rem;
+    padding: 0.18rem 0.42rem;
     border-radius: var(--radius-s);
     background: var(--surface);
     border: 1px solid var(--line);
@@ -853,9 +852,9 @@
   }
   .card-meta {
     margin-top: auto;
-    padding-top: 0.75rem;
+    padding-top: 0.6rem;
     border-top: 1px dashed var(--line);
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     color: var(--text-muted);
     display: flex;
     align-items: center;
@@ -864,7 +863,7 @@
   }
   .card-meta .path {
     font-family: var(--mono);
-    font-size: 0.7rem;
+    font-size: 0.65rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1043,10 +1042,10 @@
   /* —— Demo videos —— */
   .demo-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.1rem;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 0.85rem;
   }
-  @media (max-width: 720px) {
+  @media (max-width: 640px) {
     .demo-grid { grid-template-columns: 1fr; }
   }
   .demo-card {
@@ -1067,8 +1066,8 @@
   }
   .demo-thumb {
     position: relative;
-    aspect-ratio: 9 / 12;
-    max-height: 280px;
+    aspect-ratio: 9 / 10;
+    max-height: 190px;
     background:
       radial-gradient(ellipse 80% 60% at 30% 20%, color-mix(in srgb, var(--warm) 35%, transparent), transparent 55%),
       radial-gradient(ellipse 70% 50% at 80% 80%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 50%),
@@ -1077,8 +1076,8 @@
     place-items: center;
   }
   .demo-thumb .play {
-    width: 3.4rem;
-    height: 3.4rem;
+    width: 2.6rem;
+    height: 2.6rem;
     border-radius: 50%;
     background: color-mix(in srgb, var(--warm) 92%, #fff);
     color: #fff;
@@ -1105,24 +1104,25 @@
     backdrop-filter: blur(6px);
   }
   .demo-body {
-    padding: 1.1rem 1.15rem 1.2rem;
+    padding: 0.85rem 0.9rem 0.95rem;
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
+    gap: 0.4rem;
     flex: 1;
   }
   .demo-body .day-tag {
     font-family: var(--mono);
-    font-size: 0.72rem;
+    font-size: 0.66rem;
     font-weight: 600;
     color: var(--warm);
   }
   .demo-body h3 {
-    font-size: 1.12rem;
+    font-size: 0.98rem;
     font-weight: 700;
+    line-height: 1.28;
   }
   .demo-body p {
-    font-size: 0.88rem;
+    font-size: 0.8rem;
     color: var(--text-muted);
     line-height: 1.5;
     flex: 1;
@@ -1131,10 +1131,10 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 0.35rem;
-    padding-top: 0.75rem;
+    margin-top: 0.3rem;
+    padding-top: 0.6rem;
     border-top: 1px dashed var(--line);
-    font-size: 0.82rem;
+    font-size: 0.76rem;
     font-weight: 600;
     color: var(--warm);
   }
@@ -1156,8 +1156,8 @@
         <span data-i18n="brand_short">60 Days</span>
       </a>
       <nav class="topnav" aria-label="Primary">
-        <a href="#demos" data-i18n="nav_demos">Demos</a>
         <a href="#projects" data-i18n="nav_projects">Projects</a>
+        <a href="#demos" data-i18n="nav_demos">Demos</a>
         <a href="#architecture" data-i18n="nav_arch">Architecture</a>
         <a href="#rules" data-i18n="nav_rules">Rules</a>
         <a href="#structure" data-i18n="nav_structure">Structure</a>
@@ -1241,15 +1241,6 @@
     </div>
 
     <div class="wrap">
-      <section id="demos">
-        <div class="sec-head fade-up">
-          <div class="eyebrow" style="margin-bottom: 0.75rem;" data-i18n="demos_eyebrow">Watch</div>
-          <h2 data-i18n="demos_title">Demo videos</h2>
-          <p data-i18n="demos_desc">Clip TikTok theo từng ngày — bấm để xem trên TikTok.</p>
-        </div>
-        <div class="demo-grid" id="demoGrid"></div>
-      </section>
-
       <section id="projects">
         <div class="sec-head fade-up">
           <div class="eyebrow" style="margin-bottom: 0.75rem;" data-i18n="projects_eyebrow">Catalog</div>
@@ -1281,6 +1272,15 @@
         </div>
 
         <div class="project-grid" id="projectGrid"></div>
+      </section>
+
+      <section id="demos">
+        <div class="sec-head fade-up">
+          <div class="eyebrow" style="margin-bottom: 0.75rem;" data-i18n="demos_eyebrow">Watch</div>
+          <h2 data-i18n="demos_title">Demo videos</h2>
+          <p data-i18n="demos_desc">Clip TikTok theo từng ngày — bấm để xem trên TikTok.</p>
+        </div>
+        <div class="demo-grid" id="demoGrid"></div>
       </section>
 
       <section id="architecture">
@@ -1375,8 +1375,8 @@
         <span data-i18n="brand">60 Days Challenge</span>
       </div>
       <div class="foot-links">
-        <a href="#demos" data-i18n="nav_demos">Demos</a>
         <a href="#projects" data-i18n="nav_projects">Projects</a>
+        <a href="#demos" data-i18n="nav_demos">Demos</a>
         <a href="https://www.tiktok.com/@techspherexai" target="_blank" rel="noopener noreferrer">TikTok</a>
         <a href="https://github.com/KhaiTrang1995/mini-projects-challenge" target="_blank" rel="noopener noreferrer">GitHub</a>
         <span id="footerCopy">© 2026 · Turning recovery into building time.</span>
@@ -1414,7 +1414,7 @@ const I18N = {
     stat_left: "còn lại",
     projects_eyebrow: "Danh mục",
     projects_title: "Mini projects",
-    projects_desc: "Mỗi thẻ là một ngày — bấm vào để xem source trên GitHub. Demo và clip nằm ở mục phía trên.",
+    projects_desc: "Mỗi thẻ là một ngày — bấm vào để xem source trên GitHub. Demo và clip nằm ở mục ngay bên dưới.",
     search_ph: "Tìm project, tech, keyword…",
     filter_all: "Tất cả",
     filter_done: "Xong",
@@ -1469,9 +1469,10 @@ const I18N = {
       { html: `<span class="t-ok">✓</span> day-03 shipped · hand jump (pinch)`, delay: 700 },
       { html: `<span class="t-ok">✓</span> day-04 shipped · scandoc ocr (3 modes)`, delay: 1050 },
       { html: `<span class="t-ok">✓</span> day-05 shipped · rag lab (naive rag)`, delay: 1400 },
-      { html: `<span class="t-dim"># demos on TikTok @techspherexai</span>`, delay: 1750 },
-      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "day 06 → keep shipping"`, delay: 2100 },
-      { html: `<span class="t-dim">… còn 55 ngày. tiếp tục build.</span>`, delay: 2450 },
+      { html: `<span class="t-ok">✓</span> day-06 shipped · tokenizer lab (bpe)`, delay: 1750 },
+      { html: `<span class="t-dim"># demos on TikTok @techspherexai</span>`, delay: 2100 },
+      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "day 07 → keep shipping"`, delay: 2450 },
+      { html: `<span class="t-dim">… còn 54 ngày. tiếp tục build.</span>`, delay: 2800 },
     ],
   },
   en: {
@@ -1501,7 +1502,7 @@ const I18N = {
     stat_left: "remaining",
     projects_eyebrow: "Catalog",
     projects_title: "Mini projects",
-    projects_desc: "Each card is a day — click through to the source on GitHub. Demos and clips are in the section above.",
+    projects_desc: "Each card is a day — click through to the source on GitHub. Demos and clips are in the section just below.",
     search_ph: "Search projects, tech, keywords…",
     filter_all: "All",
     filter_done: "Done",
@@ -1556,9 +1557,10 @@ const I18N = {
       { html: `<span class="t-ok">✓</span> day-03 shipped · hand jump (pinch)`, delay: 700 },
       { html: `<span class="t-ok">✓</span> day-04 shipped · scandoc ocr (3 modes)`, delay: 1050 },
       { html: `<span class="t-ok">✓</span> day-05 shipped · rag lab (naive rag)`, delay: 1400 },
-      { html: `<span class="t-dim"># demos on TikTok @techspherexai</span>`, delay: 1750 },
-      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "day 06 → keep shipping"`, delay: 2100 },
-      { html: `<span class="t-dim">… 55 days left. keep building.</span>`, delay: 2450 },
+      { html: `<span class="t-ok">✓</span> day-06 shipped · tokenizer lab (bpe)`, delay: 1750 },
+      { html: `<span class="t-dim"># demos on TikTok @techspherexai</span>`, delay: 2100 },
+      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "day 07 → keep shipping"`, delay: 2450 },
+      { html: `<span class="t-dim">… 54 days left. keep building.</span>`, delay: 2800 },
     ],
   },
 };
@@ -1619,7 +1621,7 @@ const PROJECTS = [
     tags: ["python", "ocr", "rapidocr", "customtkinter", "cv"],
     path: "src/day-04-ocr-scandoc/",
     demo: null,
-    video: null,
+    video: "https://www.tiktok.com/@techspherexai/video/7667173275201522964",
   },
   {
     day: 5,
@@ -1632,6 +1634,20 @@ const PROJECTS = [
     },
     tags: ["python", "rag", "embeddings", "numpy", "customtkinter"],
     path: "src/day-05-rag-lab/",
+    demo: null,
+    video: "https://www.tiktok.com/@techspherexai/video/7667563387290668309",
+  },
+  {
+    day: 6,
+    slug: "day-06-tokenizer-lab",
+    status: "done",
+    title: { vi: "Tokenizer Lab · BPE từng bước", en: "Tokenizer Lab · BPE, one merge at a time" },
+    summary: {
+      vi: "Tự huấn luyện Byte-Pair Encoding rồi diễn hoạt từng lần gộp. Cùng một câu, đổi corpus huấn luyện là số token đổi 2.4 lần.",
+      en: "Trains a byte-level BPE from scratch and animates every merge. Same sentence, different training corpus, 2.4× the tokens.",
+    },
+    tags: ["python", "bpe", "tokenizer", "pillow", "customtkinter"],
+    path: "src/day-06-tokenizer-lab/",
     demo: null,
     video: null,
   },
@@ -1652,7 +1668,7 @@ const PROJECTS = [
 ];
 
 /* fill remaining days as pending placeholders for the 60-day board */
-for (let d = 6; d <= 60; d++) {
+for (let d = 7; d <= 60; d++) {
   const n = String(d).padStart(2, "0");
   PROJECTS.push({
     day: d,
@@ -1713,6 +1729,7 @@ function renderTree() {
 │   ├── <span class="d">day-03-hand-jump/</span>
 │   ├── <span class="d">day-04-ocr-scandoc/</span>
 │   ├── <span class="d">day-05-rag-lab/</span>
+│   ├── <span class="d">day-06-tokenizer-lab/</span>
 │   └── <span class="c">${t("tree_c_more")}</span>
 ├── <span class="f">README.md</span>
 ├── <span class="f">LICENSE</span>

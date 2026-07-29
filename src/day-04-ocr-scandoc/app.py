@@ -608,7 +608,7 @@ class ScanDocApp(ctk.CTk):
 
     def _warmup(self) -> None:
         try:
-            self.engine = core.TextEngine()
+            self.engine = core.make_engine()  # đổi bằng biến môi trường SCANDOC_ENGINE
             self.q.put(("status", f"Engine sẵn sàng ({self.engine.flavor})."))
         except Exception as exc:
             self.q.put(("error", str(exc)))
@@ -635,12 +635,23 @@ class ScanDocApp(ctk.CTk):
         self.prog.start()
 
         mode = MODES[self.mode_var.get()]
+        # Đọc hết tuỳ chọn NGAY TẠI ĐÂY, trên luồng UI. Biến Tk không an toàn
+        # đa luồng: chạm vào từ luồng nền sẽ ném "main thread is not in main
+        # loop" — lúc được lúc không, tuỳ thời điểm.
+        opts = dict(
+            multi_angle=bool(self.opt_multi.get()),
+            deskew=bool(self.opt_deskew.get()),
+            enhance=bool(self.opt_enh.get()),
+            text_score=float(self.thr_var.get()),
+        )
         if self.renderer:
             self.animator.start(self.renderer)
 
-        threading.Thread(target=self._worker, args=(indices, mode), daemon=True).start()
+        threading.Thread(
+            target=self._worker, args=(indices, mode, opts), daemon=True
+        ).start()
 
-    def _worker(self, indices: List[int], mode: str) -> None:
+    def _worker(self, indices: List[int], mode: str, opts: dict) -> None:
         try:
             if mode == "math" and self.latex is None:
                 try:
@@ -654,10 +665,7 @@ class ScanDocApp(ctk.CTk):
                     self.engine,
                     mode=mode,
                     latex_engine=self.latex if mode == "math" else None,
-                    multi_angle=self.opt_multi.get(),
-                    deskew=self.opt_deskew.get(),
-                    enhance=self.opt_enh.get(),
-                    text_score=float(self.thr_var.get()),
+                    **opts,
                 )
                 self.q.put(("page", i, res))
                 if len(indices) > 1:

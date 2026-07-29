@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Tokenizer · Byte-Pair Encoding · 9:16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --bg:          #060a11;
+  --bg-lift:     #0b1220;
+  --ink:         #e8f1ff;
+  --dim:         #7f93ad;
+  --faint:       #3d4c62;
+
+  --teal:        #5eead4;
+  --blue:        #60a5fa;
+  --violet:      #a78bfa;
+  --amber:       #fbbf24;
+  --rose:        #fb7185;
+  --gold:        #d4af37;
+
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* khung an toàn cho TikTok / Reels */
+  --safe-top:    280px;
+  --safe-bottom: 1500px;
+  --band-gap:    40px;
+
+  /* kích thước khối sơ đồ — mỗi hồi có thể ghi đè --node-w riêng */
+  --node-w:      340px;
+  --node-box:    116px;
+  --stat-w:      400px;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html,body{
+  width:100%; height:100%;
+  background:var(--bg);
+  overflow:hidden;
+}
+
+body{
+  display:flex; align-items:flex-start; justify-content:center;
+  color:var(--ink);
+  font-family:var(--display);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ============================================================
+   STAGE
+   ============================================================ */
+.stage{
+  position:relative;
+  width:1080px; height:1920px;
+  flex:none;
+  transform-origin:top center;
+  transform:scale(var(--fit,1));
+  background:
+    radial-gradient(900px 700px at 50% 34%, #0d1a2b 0%, transparent 70%),
+    radial-gradient(700px 900px at 82% 78%, #0a1626 0%, transparent 72%),
+    var(--bg);
+  overflow:hidden;
+}
+
+.grid{
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(to right, #ffffff08 1px, transparent 1px),
+    linear-gradient(to bottom, #ffffff08 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(760px 900px at 50% 46%, #000 0%, transparent 78%);
+  opacity:0;
+}
+
+.dust{ position:absolute; inset:0; pointer-events:none; }
+.dust i{
+  position:absolute;
+  width:3px; height:3px; border-radius:50%;
+  background:var(--teal);
+  opacity:0;
+  filter:blur(.4px);
+}
+
+/* ============================================================
+   BRAND — eyebrow + credit, đứng yên suốt video (không đổi theo hồi)
+   ============================================================ */
+.brand{
+  position:absolute; top:var(--safe-top); left:0; right:0;
+  text-align:center; padding:0 70px;
+  z-index:3;
+}
+
+.eyebrow{
+  display:inline-flex; align-items:center; gap:12px;
+  padding:11px 22px;
+  border-radius:999px;
+  border:1px solid #23334a;
+  background:rgba(17,28,46,.88);
+  font-family:var(--mono);
+  font-size:22px; font-weight:500; line-height:1;
+  letter-spacing:.14em; text-transform:uppercase;
+  color:var(--dim);
+  opacity:0;
+
+  /* --pulse do timeline điều khiển → seek tới đâu cũng ra đúng khung hình */
+  &::before{
+    content:""; width:10px; height:10px; border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 0 var(--pulse,4px) rgba(212,175,55,.18);
+  }
+}
+
+.credit{
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  width:fit-content; margin:13px auto 0;
+  font-family:var(--mono);
+  font-size:20px; font-weight:500; line-height:1.1;
+  letter-spacing:.03em;
+  color:rgba(148,163,184,.9);
+  text-decoration:none;
+  white-space:nowrap;
+  opacity:0;
+
+  & svg{ width:22px; height:22px; flex:0 0 auto; opacity:.9; fill:currentColor; }
+}
+
+/* ============================================================
+   ACT — mỗi hồi là một lớp phủ toàn khung, cross-fade qua nhau
+   ============================================================ */
+.act{
+  position:absolute; inset:0;
+  opacity:0;
+  will-change:opacity, transform;
+}
+
+/* tiêu đề riêng của hồi — nằm ngay dưới brand, JS đo --brand-h */
+.head{
+  position:absolute;
+  top:calc(var(--safe-top) + var(--brand-h,96px));
+  left:0; right:0;
+  text-align:center; padding:0 70px;
+}
+
+.title{
+  margin-top:26px;
+  font-size:84px; font-weight:700; letter-spacing:-.03em; line-height:1;
+
+  & .accent{ color:var(--tone-act,var(--teal)); }
+}
+
+.subtitle{
+  margin-top:18px;
+  font-family:var(--mono);
+  font-size:26px; font-weight:500; letter-spacing:.01em;
+  color:var(--blue);
+}
+
+.hook{
+  display:inline-block;
+  margin-top:24px; padding:14px 28px;
+  border-radius:16px;
+  background:#111c2e; border:1px solid #23334a;
+  font-size:24px; font-style:italic; color:#c6d6ea;
+}
+
+/* ============================================================
+   DIAGRAM
+   ============================================================ */
+.diagram{
+  position:absolute; inset:0;
+  transform-origin:center center;
+  will-change:transform;
+}
+
+.wires{ position:absolute; inset:0; overflow:visible; }
+
+/* --fail 0→1: dây đổi sang rose, mờ đi; JS đồng thời mở một khe hở
+   ngay giữa dây bằng stroke-dasharray → đọc ra là "đứt" */
+.wire{
+  fill:none;
+  stroke:color-mix(in oklab, var(--tone,var(--teal)), var(--rose) calc(var(--fail,0) * 100%));
+  stroke-width:2.5;
+  stroke-linecap:round;
+  opacity:calc(.55 - var(--fail,0) * .3);
+  filter:drop-shadow(0 0 7px var(--tone,var(--teal)));
+}
+
+.packet{
+  fill:var(--tone,var(--teal));
+  filter:drop-shadow(0 0 9px var(--tone,var(--teal)));
+  opacity:0;
+}
+
+.node{
+  position:absolute;
+  left:var(--x); top:var(--y);
+  width:var(--node-w);
+  margin-left:calc(var(--node-w) / -2);
+  margin-top:calc(var(--node-box) / -2);   /* --y = tâm ô icon */
+  text-align:center;
+  opacity:0;
+}
+
+.node__box{
+  position:relative;
+  width:var(--node-box); height:var(--node-box); margin:0 auto;
+  display:grid; place-items:center;
+  border-radius:22px;
+  border:2px solid color-mix(in oklab, var(--tone), var(--rose) calc(var(--fail,0) * 100%));
+  background:linear-gradient(160deg,#0f1b2c,#080e18);
+  box-shadow:0 0 26px -6px var(--tone), inset 0 0 22px -14px var(--tone);
+
+  & svg{
+    width:55px; height:55px;
+    stroke:color-mix(in oklab, var(--tone), var(--rose) calc(var(--fail,0) * 100%));
+    stroke-width:1.7;
+    fill:none; stroke-linecap:round; stroke-linejoin:round;
+    filter:drop-shadow(0 0 6px var(--tone));
+    opacity:calc(1 - var(--fail,0) * .55);
+  }
+}
+
+/* gạch chéo đỏ khi khối chết */
+.node__box::after{
+  content:"";
+  position:absolute; left:14%; right:14%; top:50%;
+  height:3px; border-radius:2px;
+  background:var(--rose);
+  box-shadow:0 0 12px var(--rose);
+  transform:translateY(-50%) rotate(-38deg) scaleX(var(--fail,0));
+  opacity:var(--fail,0);
+}
+
+.node__flag{
+  position:absolute; left:50%; top:-14px;
+  transform:translateX(-50%) scale(calc(.72 + var(--fail,0) * .28));
+  padding:5px 12px;
+  border-radius:999px;
+  background:#2a0d16; border:1px solid var(--rose);
+  font-family:var(--mono);
+  font-size:14px; font-weight:700; letter-spacing:.14em;
+  color:var(--rose);
+  white-space:nowrap;
+  opacity:var(--fail,0);
+}
+
+/* Nền mờ sau chữ: dây nối chạy từ tâm icon này sang tâm icon kia nên luôn
+   cắt qua vùng label. closest-side để ellipse tan hẳn trong hộp. */
+.node__text{
+  position:relative;
+  margin-top:16px;
+  padding:3px 0 5px;      /* KHÔNG padding ngang — xem README */
+  background:radial-gradient(closest-side at 50% 50%,
+    rgba(6,10,17,.94) 0%, rgba(6,10,17,.78) 58%, rgba(6,10,17,0) 100%);
+}
+
+.node__label{
+  font-family:var(--mono);
+  font-size:22px; font-weight:700; letter-spacing:.12em; line-height:1.2;
+  color:color-mix(in oklab, var(--tone), var(--rose) calc(var(--fail,0) * 100%));
+}
+
+.node__sub{
+  margin-top:6px;
+  font-family:var(--mono);
+  font-size:16px; color:var(--dim); line-height:1.35;
+  display:-webkit-box; -webkit-line-clamp:2; line-clamp:2; -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+/* ============================================================
+   HUD
+   ============================================================ */
+.stat{
+  position:absolute;
+  left:var(--x); top:var(--y);
+  margin-left:calc(var(--stat-w) / -2); margin-top:-63px;
+  width:var(--stat-w); padding:20px 18px;
+  text-align:center;
+  border-radius:22px;
+  border:2px solid var(--tone,var(--teal));
+  background:#08111d;
+  box-shadow:0 0 44px -14px var(--tone,var(--teal));
+  opacity:0;
+
+  & .stat__v{
+    font-family:var(--mono);
+    font-size:58px; font-weight:700; line-height:1;
+    white-space:nowrap;               /* dài thì tràn ngang, không đội cao khối */
+    color:var(--tone,var(--teal));
+  }
+  & .stat__l{
+    margin-top:10px;
+    font-family:var(--mono);
+    font-size:17px; letter-spacing:.16em;
+    color:var(--dim);
+  }
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.foot{
+  position:absolute; left:0; right:0;
+  bottom:calc(1920px - var(--safe-bottom));
+  text-align:center; padding:0 60px;
+}
+
+.caption{
+  display:inline-block;
+  padding:20px 34px;
+  border-radius:999px;
+  background:#0e1929; border:1px solid #26374f;
+  font-size:27px; font-weight:500; color:#dbe7f6;
+}
+
+.legend{
+  margin-top:22px;
+  display:flex; gap:34px; justify-content:center;
+  font-family:var(--mono); font-size:19px; color:var(--dim);
+
+  & span{ display:inline-flex; align-items:center; gap:10px; }
+  & i{
+    width:11px; height:11px; border-radius:3px;
+    background:var(--tone);
+    box-shadow:0 0 9px var(--tone);
+  }
+}
+
+/* ============================================================
+   GUIDES — phím G, không bao giờ lên video
+   ============================================================ */
+.guides{ position:absolute; inset:0; display:none; pointer-events:none; z-index:9; }
+body.guides .guides{ display:block; }
+
+.guides::before,
+.guides::after{
+  content:""; position:absolute; left:0; right:0; height:1px;
+  background:var(--rose); opacity:.75;
+}
+.guides::before{ top:var(--safe-top); }
+.guides::after{ top:var(--safe-bottom); }
+
+.guides b{
+  position:absolute; left:0; right:0;
+  background:#fb718522;
+  &.t{ top:0; height:var(--safe-top); }
+  &.b{ top:var(--safe-bottom); bottom:0; }
+}
+
+.guides u.band{
+  position:absolute; left:0; right:0;
+  top:var(--band-top,0px); height:var(--band-h,0px);
+  border-top:1px dashed var(--teal);
+  border-bottom:1px dashed var(--teal);
+  background:#5eead40d;
+}
+
+body.guides .clash{ outline:3px solid var(--rose); outline-offset:6px; }
+
+.scrub{
+  position:fixed; left:0; bottom:0; height:4px;
+  width:0; background:var(--teal);
+  box-shadow:0 0 12px var(--teal);
+  z-index:99;
+}
+body.capture .scrub{ display:none; }
+
+@media (prefers-reduced-motion: reduce){
+  .stage *{ animation:none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <div class="grid" id="grid"></div>
+  <div class="dust" id="dust"></div>
+
+  <header class="brand" id="brand">
+    <div class="eyebrow" id="eyebrow"></div>
+    <a class="credit" id="credit" target="_blank" rel="noopener noreferrer"></a>
+  </header>
+
+  <div id="acts"></div>
+
+  <div class="guides">
+    <b class="t"></b><b class="b"></b>
+    <u class="band"></u>
+  </div>
+</div>
+
+<div class="scrub" id="scrub"></div>
+
+<script src="scene.tokenizer.js"></script>
+</body>
+</html>

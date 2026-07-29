@@ -76,6 +76,9 @@ class PageResult:
     height: int = 0
     elapsed: float = 0.0
     note: str = ""
+    # Engine kiểu VLM (xem engine_lightonocr.py) trả thẳng markdown và KHÔNG có
+    # toạ độ, nên `boxes` sẽ rỗng. Exporters ưu tiên dùng trường này khi có.
+    markdown: str = ""
 
 
 # --------------------------------------------------------------------------
@@ -85,6 +88,29 @@ class PageResult:
 
 class EngineError(RuntimeError):
     pass
+
+
+def make_engine():
+    """
+    Chọn engine theo biến môi trường SCANDOC_ENGINE:
+
+        rapidocr    (mặc định) detector + recognizer, có toạ độ từng vùng chữ
+        lightonocr  VLM end-to-end, trả markdown, KHÔNG có toạ độ
+
+    Engine VLM tự khai `is_vlm = True` để run_page biết đi nhánh khác.
+    """
+    name = os.environ.get("SCANDOC_ENGINE", "rapidocr").strip().lower()
+    if name in ("", "rapidocr"):
+        return TextEngine()
+    if name == "lightonocr":
+        try:
+            from engine_lightonocr import LightOnOcrEngine
+        except ImportError as exc:
+            raise EngineError(f"Không nạp được engine_lightonocr: {exc}") from exc
+        return LightOnOcrEngine()
+    raise EngineError(
+        f"SCANDOC_ENGINE={name!r} không hợp lệ. Chọn: rapidocr | lightonocr"
+    )
 
 
 class TextEngine:
@@ -452,6 +478,17 @@ def run_page(
 
     t0 = time.time()
     h, w = img.shape[:2]
+
+    # Engine VLM đọc cả trang một lần và trả markdown, không có toạ độ nên bỏ
+    # qua toàn bộ tiền xử lý / quét đa hướng / gộp box bên dưới.
+    if getattr(engine, "is_vlm", False):
+        md = engine(img)
+        return PageResult(
+            boxes=[], width=w, height=h, elapsed=time.time() - t0,
+            note=f"engine {getattr(engine, 'flavor', 'vlm')} — không có toạ độ vùng chữ",
+            markdown=md,
+        )
+
     work = img
     scale = 1.0
     notes: List[str] = []
@@ -529,6 +566,8 @@ def run_page(
 
 
 def to_text(page: PageResult) -> str:
+    if not page.boxes and page.markdown:
+        return page.markdown
     return "\n".join(
         " ".join(b.text for b in line) for line in sort_reading_order(page.boxes)
     )

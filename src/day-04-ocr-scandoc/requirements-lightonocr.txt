@@ -1,0 +1,22 @@
+# Phụ thuộc để thử engine LightOnOCR-2-1B (VLM).
+#
+# CÀI VÀO VENV RIÊNG, đừng trộn với requirements.txt: torch + transformers kéo
+# theo 2-3GB, còn bản RapidOCR mặc định chỉ ~50MB.
+#
+#   python -m venv .venv-vlm
+#   .venv-vlm\Scripts\activate
+#   python -m pip install -r requirements-lightonocr.txt
+#   set SCANDOC_ENGINE=lightonocr
+#   python cli.py anh.png -f md
+#
+# Phiên bản lấy theo model card: https://huggingface.co/lightonai/LightOnOCR-2-1B
+
+transformers>=5.0.0
+torch
+pillow>=10.0.0
+pypdfium2
+numpy>=1.24.0
+opencv-python-headless>=4.8.0    # cli.py / ocr_core.py vẫn cần cv2
+
+# GPU: cài torch bản CUDA theo hướng dẫn ở pytorch.org thay cho dòng "torch" trên.
+# CPU chạy được nhưng rất chậm — model card ghi 5.71 trang/giây trên một H100.

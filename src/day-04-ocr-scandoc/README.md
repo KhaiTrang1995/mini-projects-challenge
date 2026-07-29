@@ -43,6 +43,51 @@ riêng, trên Python ≤ 3.12:
 python -m pip install rapid_latex_ocr rapid-layout
 ```
 
+## Đổi engine OCR
+
+Engine chọn bằng biến môi trường `SCANDOC_ENGINE`, dùng chung cho cả app lẫn CLI:
+
+| Giá trị | Engine | Trả về |
+|---|---|---|
+| `rapidocr` (mặc định) | RapidOCR, detector + recognizer | từng vùng chữ kèm polygon 4 điểm |
+| `lightonocr` | [LightOnOCR-2-1B](https://huggingface.co/lightonai/LightOnOCR-2-1B), VLM end-to-end | markdown cả trang, **không có toạ độ** |
+
+```bash
+set SCANDOC_ENGINE=lightonocr        # Windows
+export SCANDOC_ENGINE=lightonocr     # Linux/macOS
+```
+
+Muốn dùng model tự huấn luyện thì viết một class có `__call__(img) -> List[Box]` rồi
+thêm vào `ocr_core.make_engine()` — phần còn lại của pipeline không quan tâm bên dưới
+là engine nào.
+
+### Đổi sang VLM thì mất gì
+
+Khác biệt không nằm ở chất lượng đọc mà ở **hình dạng dữ liệu trả về**. VLM đọc cả
+trang một lượt và nhả markdown, không nói được chữ nằm ở đâu trên ảnh. Ba thứ dựng
+trên toạ độ vì vậy ngừng hoạt động:
+
+- hiệu ứng quét lộ dần từng vùng chữ — không còn box nào để lộ
+- chế độ bản vẽ đánh số vùng chữ lên ảnh và bảng đối chiếu
+- `build_blocks()` đoán tiêu đề/đoạn theo chiều cao và vị trí box
+
+Bù lại VLM trả markdown đã sắp xếp sẵn nên không cần đoán bố cục nữa:
+`PageResult.markdown` giữ chuỗi đó, `blocks_from_markdown()` parse ngược về `Block[]`
+để hai hàm xuất chạy y như cũ. Xuất `.md` và HTML A4 vẫn hoạt động bình thường.
+
+LightOn có bản `LightOnOCR-2-1B-bbox` được ghi là kèm bounding box. Nếu bản đó trả toạ
+độ theo từng vùng chữ thì map ngược về `Box` được và giữ lại đủ tính năng — **chưa
+kiểm chứng định dạng output của nó**.
+
+Cài đặt để tuỳ chọn này (venv riêng, torch + transformers ~2–3GB):
+
+```bash
+python -m venv .venv-vlm
+.venv-vlm\Scripts\activate
+python -m pip install -r requirements-lightonocr.txt
+python engine_lightonocr.py anh.png     # thử độc lập, không cần động vào app
+```
+
 ## Chạy bằng Docker (bản dòng lệnh)
 
 Dùng khi không muốn đụng vào Python trên máy thật, hoặc cần OCR hàng loạt / chạy trên

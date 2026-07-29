@@ -165,7 +165,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     log(f"ScanDoc · {len(files)} tệp · chế độ {args.mode} · ghi vào {out_dir}", args.quiet)
 
     try:
-        engine = core.TextEngine()
+        engine = core.make_engine()  # đổi bằng biến môi trường SCANDOC_ENGINE
     except core.EngineError as exc:
         print(exc, file=sys.stderr)
         return 2
