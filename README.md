@@ -32,7 +32,8 @@ Also listed on the landing page → **#demos**.
 | 04 | ScanDoc · OCR quét tài liệu | Python, RapidOCR, CustomTkinter | 🟢 Done | [Code](./src/day-04-ocr-scandoc) |
 | 05 | RAG Lab · naive RAG để học | Python, NumPy, CustomTkinter | 🟢 Done | [Code](./src/day-05-rag-lab) |
 | 06 | Tokenizer Lab · BPE từng bước | Python, Pillow, CustomTkinter | 🟢 Done | [Code](./src/day-06-tokenizer-lab) |
-| 07…60 | — | — | 🔴 Pending | — |
+| 07 | Flip Grid · tay quét, ô lật | Python, OpenCV, MediaPipe | 🟢 Done | [Code](./src/day-07-flip-grid) |
+| 08…60 | — | — | 🔴 Pending | — |
 
 ### 🎁 Gifts · Quà tặng (không tính day-slot / not a day slot)
 
@@ -68,7 +69,8 @@ mini-projects-challenge/
 │   ├── day-04-ocr-scandoc/
 │   ├── day-05-rag-lab/
 │   ├── day-06-tokenizer-lab/
-│   └── …                      # day-07 → day-60
+│   ├── day-07-flip-grid/
+│   └── …                      # day-08 → day-60
 ├── .gitignore
 ├── LICENSE
 └── README.md

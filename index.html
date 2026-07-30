@@ -1470,9 +1470,10 @@ const I18N = {
       { html: `<span class="t-ok">✓</span> day-04 shipped · scandoc ocr (3 modes)`, delay: 1050 },
       { html: `<span class="t-ok">✓</span> day-05 shipped · rag lab (naive rag)`, delay: 1400 },
       { html: `<span class="t-ok">✓</span> day-06 shipped · tokenizer lab (bpe)`, delay: 1750 },
-      { html: `<span class="t-dim"># demos on TikTok @techspherexai</span>`, delay: 2100 },
-      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "day 07 → keep shipping"`, delay: 2450 },
-      { html: `<span class="t-dim">… còn 54 ngày. tiếp tục build.</span>`, delay: 2800 },
+      { html: `<span class="t-ok">✓</span> day-07 shipped · flip grid (hand sweep)`, delay: 2100 },
+      { html: `<span class="t-dim"># demos on TikTok @techspherexai</span>`, delay: 2450 },
+      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "day 08 → keep shipping"`, delay: 2800 },
+      { html: `<span class="t-dim">… còn 53 ngày. tiếp tục build.</span>`, delay: 3150 },
     ],
   },
   en: {
@@ -1558,9 +1559,10 @@ const I18N = {
       { html: `<span class="t-ok">✓</span> day-04 shipped · scandoc ocr (3 modes)`, delay: 1050 },
       { html: `<span class="t-ok">✓</span> day-05 shipped · rag lab (naive rag)`, delay: 1400 },
       { html: `<span class="t-ok">✓</span> day-06 shipped · tokenizer lab (bpe)`, delay: 1750 },
-      { html: `<span class="t-dim"># demos on TikTok @techspherexai</span>`, delay: 2100 },
-      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "day 07 → keep shipping"`, delay: 2450 },
-      { html: `<span class="t-dim">… 54 days left. keep building.</span>`, delay: 2800 },
+      { html: `<span class="t-ok">✓</span> day-07 shipped · flip grid (hand sweep)`, delay: 2100 },
+      { html: `<span class="t-dim"># demos on TikTok @techspherexai</span>`, delay: 2450 },
+      { html: `<span class="t-prompt">$</span> <span class="t-warm">echo</span> "day 08 → keep shipping"`, delay: 2800 },
+      { html: `<span class="t-dim">… 53 days left. keep building.</span>`, delay: 3150 },
     ],
   },
 };
@@ -1651,6 +1653,20 @@ const PROJECTS = [
     demo: null,
     video: null,
   },
+  {
+    day: 7,
+    slug: "day-07-flip-grid",
+    status: "done",
+    title: { vi: "Flip Grid · tay quét, ô lật", en: "Flip Grid · sweep a hand, tiles flip" },
+    summary: {
+      vi: "Đưa tay lên camera, màn hình tách thành ô vuông ngay chỗ tay đi qua rồi lật sang mặt kia. Lật 2D bằng một phép co ngang, không cần 3D.",
+      en: "Wave a hand at the webcam and the screen breaks into tiles along its path, each flipping over. Pure 2D — one horizontal squeeze, no 3D.",
+    },
+    tags: ["python", "opencv", "mediapipe", "hand-tracking", "cv"],
+    path: "src/day-07-flip-grid/",
+    demo: null,
+    video: null,
+  },
   // Bonus gifts — pre-built, không tính slot 60 ngày challenge
   {
     day: null,
@@ -1668,7 +1684,7 @@ const PROJECTS = [
 ];
 
 /* fill remaining days as pending placeholders for the 60-day board */
-for (let d = 7; d <= 60; d++) {
+for (let d = 8; d <= 60; d++) {
   const n = String(d).padStart(2, "0");
   PROJECTS.push({
     day: d,
@@ -1730,6 +1746,7 @@ function renderTree() {
 │   ├── <span class="d">day-04-ocr-scandoc/</span>
 │   ├── <span class="d">day-05-rag-lab/</span>
 │   ├── <span class="d">day-06-tokenizer-lab/</span>
+│   ├── <span class="d">day-07-flip-grid/</span>
 │   └── <span class="c">${t("tree_c_more")}</span>
 ├── <span class="f">README.md</span>
 ├── <span class="f">LICENSE</span>
